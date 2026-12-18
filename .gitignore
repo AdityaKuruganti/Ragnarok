@@ -26,3 +26,5 @@ app/.env
 # Auth store (hashed credentials)
 .cache/auth.sqlite
 .cache/lc_cache.sqlite
+.omc
+.claude
