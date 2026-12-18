@@ -1,0 +1,33 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "unit",
+   "locator": "title",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Claims Desk Weekly Bulletin, week of 12 October 2026"
+  },
+  {
+   "kind": "unit",
+   "locator": "para 1",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "From 9 October 2026, garage G-185 Metro Body Shop Mumbai is back in the cashless network."
+  },
+  {
+   "kind": "unit",
+   "locator": "para 2",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Reminder: a policy's wording is decided by its start date, not by the date of loss."
+  }
+ ],
+ "flags": [],
+ "ocr_confidence": null,
+ "read_method": "text",
+ "readable": true
+}

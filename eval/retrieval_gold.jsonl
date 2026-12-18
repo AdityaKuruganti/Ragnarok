@@ -1,0 +1,34 @@
+{"q": "My policy began in November 2026 - will the insurer pay for engine oil and nuts used in the repair, and is there a ceiling?", "role": "customer", "expect_file": "01_Policy_Wording_Private_Car_v4.pdf", "expect_locator": "C4A", "version": "4"}
+{"q": "For a car insured from 20 December 2026, what is the cap on consumables per claim?", "role": "claims_executive", "expect_file": "15_Policy_Wording_Private_Car_v5.pdf", "expect_locator": "C4A", "version": "5"}
+{"q": "How many days did a customer have to report an accident under the older 2025 contract?", "role": "claims_executive", "expect_file": "02_Policy_Wording_Private_Car_v3.pdf", "expect_locator": "F1", "version": "3"}
+{"q": "Under the current wording, what is the deadline to report a loss?", "role": "customer", "expect_file": "01_Policy_Wording_Private_Car_v4.pdf", "expect_locator": "F1", "version": "4"}
+{"q": "After I get a claim paid, how much of my no claim discount survives at renewal?", "role": "customer", "expect_file": "01_Policy_Wording_Private_Car_v4.pdf", "expect_locator": "G2", "version": "4"}
+{"q": "When is a damaged car treated as a write-off instead of being repaired?", "role": "claims_executive", "expect_file": "01_Policy_Wording_Private_Car_v4.pdf", "expect_locator": "C7", "version": "4"}
+{"q": "Which policy version applies to a car whose policy started in August but the accident happened in November?", "role": "claims_executive", "expect_file": "01_Policy_Wording_Private_Car_v4.pdf", "expect_locator": "A2", "version": "4"}
+{"q": "What percentage is knocked off the price of a replaced plastic bumper trim?", "role": "claims_executive", "expect_file": "01_Policy_Wording_Private_Car_v4.pdf", "expect_locator": "Schedule A", "version": "4"}
+{"q": "How much excess does a 1,800 cc car always bear on each claim?", "role": "claims_executive", "expect_file": "01_Policy_Wording_Private_Car_v4.pdf", "expect_locator": "Schedule B", "version": "4"}
+{"q": "In what order are parts, labour, consumables and deductibles combined to get the payout?", "role": "claims_executive", "expect_file": "01_Policy_Wording_Private_Car_v4.pdf", "expect_locator": "C8", "version": "4"}
+{"q": "Is damage from cranking the engine after the car was driven through water paid?", "role": "claims_executive", "expect_file": "01_Policy_Wording_Private_Car_v4.pdf", "expect_locator": "E4", "version": "4"}
+{"q": "What happens to the free-of-depreciation benefit once a third claim is made in the same year?", "role": "claims_executive", "expect_file": "03_Addon_Covers_Wording.pdf", "expect_locator": "N3"}
+{"q": "Are tyres and batteries part of the zero depreciation cover?", "role": "customer", "expect_file": "03_Addon_Covers_Wording.pdf", "expect_locator": "N2"}
+{"q": "What is the oldest car that can buy the zero depreciation add-on?", "role": "claims_executive", "expect_file": "03_Addon_Covers_Wording.pdf", "expect_locator": "N4"}
+{"q": "Who decides the limit on consumables under the add-on?", "role": "claims_executive", "expect_file": "03_Addon_Covers_Wording.pdf", "expect_locator": "K2"}
+{"q": "When the odometer shows over 150,000 km what must the surveyor do?", "role": "claims_executive", "expect_file": "16_Motor_Claims_Manual_2026.pdf", "expect_locator": "4.6"}
+{"q": "A customer says the accident was at 2 AM; which type of survey is mandatory?", "role": "claims_executive", "expect_file": "16_Motor_Claims_Manual_2026.pdf", "expect_locator": "4.7"}
+{"q": "How much is repaid for a tow when the breakdown is outside the six big cities?", "role": "claims_executive", "expect_file": "16_Motor_Claims_Manual_2026.pdf", "expect_locator": "7.3"}
+{"q": "Does a tow reimbursement have a deductible taken off?", "role": "claims_executive", "expect_file": "16_Motor_Claims_Manual_2026.pdf", "expect_locator": "7.2"}
+{"q": "Which document wins if the internal manual and the customer FAQ disagree?", "role": "claims_executive", "expect_file": "16_Motor_Claims_Manual_2026.pdf", "expect_locator": "2.1"}
+{"q": "Can the desk accept a photocopy of a lost registration certificate?", "role": "claims_executive", "expect_file": "16_Motor_Claims_Manual_2026.pdf", "expect_locator": "3.4"}
+{"q": "Is Pune counted as a metro city?", "role": "claims_executive", "expect_file": "16_Motor_Claims_Manual_2026.pdf", "expect_locator": "1.14"}
+{"q": "How much can a claims executive sign off on their own?", "role": "claims_executive", "expect_file": "04_Claims_Desk_SOP.docx", "expect_locator": "5"}
+{"q": "What should staff say when a claim has been flagged for suspected fraud?", "role": "claims_executive", "expect_file": "04_Claims_Desk_SOP.docx", "expect_locator": "7"}
+{"q": "Within how many days of the final document must a claim be settled?", "role": "claims_executive", "expect_file": "04_Claims_Desk_SOP.docx", "expect_locator": "6"}
+{"q": "FAQ says report within a week - what does the faq claim about reporting time?", "role": "customer", "expect_file": "08_Customer_FAQ.md", "expect_locator": "Q1"}
+{"q": "What does the public website say about NCB after a claim?", "role": "customer", "expect_file": "08_Customer_FAQ.md", "expect_locator": "Q2"}
+{"q": "Which circular lets collision claims be assessed on photos up to sixty thousand rupees?", "role": "claims_executive", "expect_file": "Circular_LS-CL-2026-43.pdf", "expect_locator": ""}
+{"q": "Which circular withdrew the earlier photo assessment circular on 20 October?", "role": "claims_executive", "expect_file": "Circular_LS-CL-2026-36.pdf", "expect_locator": ""}
+{"q": "What are the rules for photographs submitted for a photo assessment, such as resolution?", "role": "claims_executive", "expect_file": "Circular_LS-CL-2025-22.pdf", "expect_locator": ""}
+{"q": "Which circular fixed the wording version for policies starting in 2026?", "role": "claims_executive", "expect_file": "Circular_LS-CL-2026-02.pdf", "expect_locator": ""}
+{"q": "Relief for monsoon floods in Kolhapur and Sangli in 2025 - how long to report?", "role": "claims_executive", "expect_file": "Circular_LS-CL-2025-17.pdf", "expect_locator": ""}
+{"q": "Which garage in Pune was taken off the cashless network in November?", "role": "claims_executive", "expect_file": "bulletin_2026-11-16.md", "expect_locator": ""}
+{"q": "When did the Goa garage G-220 come back to the cashless network after its suspension?", "role": "claims_executive", "expect_file": "bulletin_2026-06-22.md", "expect_locator": ""}

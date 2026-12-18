@@ -1,0 +1,33 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "unit",
+   "locator": "title",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Claims Desk Weekly Bulletin, week of 7 September 2026"
+  },
+  {
+   "kind": "unit",
+   "locator": "para 1",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Circular LS/CL/2026/31: wording version 4 applies to policies starting on or after 1 October 2026."
+  },
+  {
+   "kind": "unit",
+   "locator": "para 2",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Please close stale claims: update the customer at the interval in the SOP even when nothing has changed."
+  }
+ ],
+ "flags": [],
+ "ocr_confidence": null,
+ "read_method": "text",
+ "readable": true
+}

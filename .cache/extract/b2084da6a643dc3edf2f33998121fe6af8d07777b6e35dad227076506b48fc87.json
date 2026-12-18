@@ -1,0 +1,33 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "unit",
+   "locator": "title",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Claims Desk Weekly Bulletin, week of 16 March 2026"
+  },
+  {
+   "kind": "unit",
+   "locator": "para 1",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Two executives joined the Pune desk this week. Please help them settle in."
+  },
+  {
+   "kind": "unit",
+   "locator": "para 2",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "The claims system will be updated on Sunday between 6 AM and 8 AM."
+  }
+ ],
+ "flags": [],
+ "ocr_confidence": null,
+ "read_method": "text",
+ "readable": true
+}

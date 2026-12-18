@@ -1,0 +1,8 @@
+.git
+**/.env
+**/__pycache__
+venv
+.venv
+screenshots
+hackathon
+.cache/qdrant

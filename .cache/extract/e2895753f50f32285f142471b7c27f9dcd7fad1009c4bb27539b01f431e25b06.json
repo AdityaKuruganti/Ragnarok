@@ -1,0 +1,33 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "unit",
+   "locator": "title",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Claims Desk Weekly Bulletin, week of 21 September 2026"
+  },
+  {
+   "kind": "unit",
+   "locator": "para 1",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Quality re-checks found two claims with the wrong material group for a spoiler. Spoilers are fibreglass."
+  },
+  {
+   "kind": "unit",
+   "locator": "para 2",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Helpline hours stay 8 AM to 10 PM, all days."
+  }
+ ],
+ "flags": [],
+ "ocr_confidence": null,
+ "read_method": "text",
+ "readable": true
+}

@@ -1,0 +1,193 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "row",
+   "locator": "sheet Depreciation, row 2",
+   "row": 2,
+   "sheet": "Depreciation",
+   "status": null,
+   "text": "Part group: Rubber, nylon and plastic parts; Wording v3 (policies from 1 Apr 2025): 50%; Wording v4 (policies from 1 Oct 2026): 40%"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Depreciation, row 3",
+   "row": 3,
+   "sheet": "Depreciation",
+   "status": null,
+   "text": "Part group: Tyres, tubes and batteries; Wording v3 (policies from 1 Apr 2025): 50%; Wording v4 (policies from 1 Oct 2026): 50%"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Depreciation, row 4",
+   "row": 4,
+   "sheet": "Depreciation",
+   "status": null,
+   "text": "Part group: Fibreglass components; Wording v3 (policies from 1 Apr 2025): 30%; Wording v4 (policies from 1 Oct 2026): 30%"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Depreciation, row 5",
+   "row": 5,
+   "sheet": "Depreciation",
+   "status": null,
+   "text": "Part group: Glass; Wording v3 (policies from 1 Apr 2025): Nil; Wording v4 (policies from 1 Oct 2026): Nil"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Depreciation, row 6",
+   "row": 6,
+   "sheet": "Depreciation",
+   "status": null,
+   "text": "Part group: Metal parts; Wording v3 (policies from 1 Apr 2025): See Metal_by_age; Wording v4 (policies from 1 Oct 2026): See Metal_by_age"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Metal_by_age, row 2",
+   "row": 2,
+   "sheet": "Metal_by_age",
+   "status": null,
+   "text": "Vehicle age (completed months): Not exceeding 6 months; Up to and including month: 6; Metal depreciation: 0%"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Metal_by_age, row 3",
+   "row": 3,
+   "sheet": "Metal_by_age",
+   "status": null,
+   "text": "Vehicle age (completed months): Exceeding 6 months, not exceeding 1 year; Up to and including month: 12; Metal depreciation: 5%"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Metal_by_age, row 4",
+   "row": 4,
+   "sheet": "Metal_by_age",
+   "status": null,
+   "text": "Vehicle age (completed months): Exceeding 1 year, not exceeding 2 years; Up to and including month: 24; Metal depreciation: 10%"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Metal_by_age, row 5",
+   "row": 5,
+   "sheet": "Metal_by_age",
+   "status": null,
+   "text": "Vehicle age (completed months): Exceeding 2 years, not exceeding 3 years; Up to and including month: 36; Metal depreciation: 15%"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Metal_by_age, row 6",
+   "row": 6,
+   "sheet": "Metal_by_age",
+   "status": null,
+   "text": "Vehicle age (completed months): Exceeding 3 years, not exceeding 4 years; Up to and including month: 48; Metal depreciation: 25%"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Metal_by_age, row 7",
+   "row": 7,
+   "sheet": "Metal_by_age",
+   "status": null,
+   "text": "Vehicle age (completed months): Exceeding 4 years, not exceeding 5 years; Up to and including month: 60; Metal depreciation: 35%"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Metal_by_age, row 8",
+   "row": 8,
+   "sheet": "Metal_by_age",
+   "status": null,
+   "text": "Vehicle age (completed months): Exceeding 5 years, not exceeding 10 years; Up to and including month: 120; Metal depreciation: 40%"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Metal_by_age, row 9",
+   "row": 9,
+   "sheet": "Metal_by_age",
+   "status": null,
+   "text": "Vehicle age (completed months): Exceeding 10 years; Up to and including month: no limit; Metal depreciation: 50%"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Compulsory_deductible, row 2",
+   "row": 2,
+   "sheet": "Compulsory_deductible",
+   "status": null,
+   "text": "Engine capacity: Up to and including 1,500 cc; Wording v3: 1000; Wording v4: 1500"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Compulsory_deductible, row 3",
+   "row": 3,
+   "sheet": "Compulsory_deductible",
+   "status": null,
+   "text": "Engine capacity: Above 1,500 cc; Wording v3: 2000; Wording v4: 2500"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet NCB, row 2",
+   "row": 2,
+   "sheet": "NCB",
+   "status": null,
+   "text": "Claim-free years: 1; NCB on own-damage premium: 20%"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet NCB, row 3",
+   "row": 3,
+   "sheet": "NCB",
+   "status": null,
+   "text": "Claim-free years: 2; NCB on own-damage premium: 25%"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet NCB, row 4",
+   "row": 4,
+   "sheet": "NCB",
+   "status": null,
+   "text": "Claim-free years: 3; NCB on own-damage premium: 35%"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet NCB, row 5",
+   "row": 5,
+   "sheet": "NCB",
+   "status": null,
+   "text": "Claim-free years: 4; NCB on own-damage premium: 45%"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet NCB, row 6",
+   "row": 6,
+   "sheet": "NCB",
+   "status": null,
+   "text": "Claim-free years: 5; NCB on own-damage premium: 50%"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Approval_limits, row 2",
+   "row": 2,
+   "sheet": "Approval_limits",
+   "status": null,
+   "text": "Role: Claims Executive; Approves payable up to (INR): 150000"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Approval_limits, row 3",
+   "row": 3,
+   "sheet": "Approval_limits",
+   "status": null,
+   "text": "Role: Claims Manager; Approves payable up to (INR): 500000"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Approval_limits, row 4",
+   "row": 4,
+   "sheet": "Approval_limits",
+   "status": null,
+   "text": "Role: Head of Claims; Approves payable up to (INR): No limit"
+  }
+ ],
+ "flags": [],
+ "ocr_confidence": null,
+ "read_method": "text",
+ "readable": true
+}

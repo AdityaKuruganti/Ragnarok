@@ -1,0 +1,41 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "unit",
+   "locator": "title",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "LaneSure Car Insurance: Frequently Asked Questions (2025)"
+  },
+  {
+   "kind": "unit",
+   "locator": "Q1",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "How soon must I report an accident?\nReport your claim within 15 days of the accident."
+  },
+  {
+   "kind": "unit",
+   "locator": "Q2",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Is there a limit on consumables?\nNo. Consumables are always paid in full."
+  },
+  {
+   "kind": "unit",
+   "locator": "Q3",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Does Zero Depreciation cover tyres?\nYes, tyres are fully covered under Zero Depreciation."
+  }
+ ],
+ "flags": [],
+ "ocr_confidence": null,
+ "read_method": "text",
+ "readable": true
+}

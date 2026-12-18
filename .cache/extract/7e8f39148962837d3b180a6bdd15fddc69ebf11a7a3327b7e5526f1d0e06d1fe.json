@@ -1,0 +1,33 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "unit",
+   "locator": "title",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Claims Desk Weekly Bulletin, week of 2 November 2026"
+  },
+  {
+   "kind": "unit",
+   "locator": "para 1",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "The customer FAQ page still describes the older rules. It is being rewritten. Do not quote it to customers."
+  },
+  {
+   "kind": "unit",
+   "locator": "para 2",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Garage G-121 Sai Motors Nashik has moved to a new address in the same area. Its garage ID does not change."
+  }
+ ],
+ "flags": [],
+ "ocr_confidence": null,
+ "read_method": "text",
+ "readable": true
+}

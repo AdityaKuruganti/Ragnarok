@@ -1,0 +1,41 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "unit",
+   "locator": "title",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Claims Desk Weekly Bulletin, week of 3 August 2026"
+  },
+  {
+   "kind": "unit",
+   "locator": "para 1",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "From 31 July 2026, garage G-185 Metro Body Shop Mumbai is suspended from the cashless network again, following a customer complaint."
+  },
+  {
+   "kind": "unit",
+   "locator": "para 2",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "From 3 August 2026, garage G-145 Metro Body Shop Nashik is suspended from the cashless network. Do not confuse it with G-185 in Mumbai or G-105 in Chennai."
+  },
+  {
+   "kind": "unit",
+   "locator": "para 3",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Training on the Surveyor Guidelines runs on Thursday at 4 PM."
+  }
+ ],
+ "flags": [],
+ "ocr_confidence": null,
+ "read_method": "text",
+ "readable": true
+}

@@ -1,0 +1,1129 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "row",
+   "locator": "row 2",
+   "row": 2,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-06-10; from: arjun.gill@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001882; subject: Claim CL-26-0001882: approved; body: Approved for ₹58,630 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Arjun Gill"
+  },
+  {
+   "kind": "row",
+   "locator": "row 3",
+   "row": 3,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-06-14; from: rajesh.menon@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004896; subject: Claim CL-26-0004896: rejected; body: The claim is rejected. Reason: Vehicle was used for hire or reward, which the policy excludes. Please inform the policyholder with the clause reference. Regards, Rajesh Menon"
+  },
+  {
+   "kind": "row",
+   "locator": "row 4",
+   "row": 4,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-06-15; from: shruti.kamath@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004215; subject: Claim CL-26-0004215: approved; body: Approved for ₹21,765 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Shruti Kamath"
+  },
+  {
+   "kind": "row",
+   "locator": "row 5",
+   "row": 5,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-06-17; from: swati.kaur@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003605; subject: Claim CL-26-0003605: approved; body: Approved for ₹35,275 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Swati Kaur"
+  },
+  {
+   "kind": "row",
+   "locator": "row 6",
+   "row": 6,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-06-22; from: maria.patil@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005576; subject: Claim CL-26-0005576: approved; body: Approved for ₹19,800 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Maria Patil"
+  },
+  {
+   "kind": "row",
+   "locator": "row 7",
+   "row": 7,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-06-23; from: diya.gill@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003846; subject: Claim CL-26-0003846: approved; body: Approved for ₹42,100 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Diya Gill"
+  },
+  {
+   "kind": "row",
+   "locator": "row 8",
+   "row": 8,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-06-23; from: divya.reddy@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004446; subject: Claim CL-26-0004446: approved; body: Approved for ₹16,170 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Divya Reddy"
+  },
+  {
+   "kind": "row",
+   "locator": "row 9",
+   "row": 9,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-06-25; from: sanjay.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004287; subject: Claim CL-26-0004287: approved; body: Approved for ₹27,550 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Sanjay Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 10",
+   "row": 10,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-06-27; from: ananya.malhotra@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002275; subject: Claim CL-26-0002275: approved; body: Approved for ₹66,900 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Ananya Malhotra"
+  },
+  {
+   "kind": "row",
+   "locator": "row 11",
+   "row": 11,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-06-27; from: shruti.kamath@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004697; subject: Claim CL-26-0004697: approved; body: Approved for ₹18,400 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Shruti Kamath"
+  },
+  {
+   "kind": "row",
+   "locator": "row 12",
+   "row": 12,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-06-27; from: ananya.malhotra@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005191; subject: Claim CL-26-0005191: approved; body: Approved for ₹28,430 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Ananya Malhotra"
+  },
+  {
+   "kind": "row",
+   "locator": "row 13",
+   "row": 13,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-07-06; from: amit.sharma@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003663; subject: Claim CL-26-0003663: approved; body: Approved for ₹23,730 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Amit Sharma"
+  },
+  {
+   "kind": "row",
+   "locator": "row 14",
+   "row": 14,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-07-07; from: sanjay.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002150; subject: Claim CL-26-0002150: approved; body: Approved for ₹11,800 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Sanjay Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 15",
+   "row": 15,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-07-07; from: imran.iyer@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003977; subject: Claim CL-26-0003977: approved; body: Approved for ₹9,650 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Imran Iyer"
+  },
+  {
+   "kind": "row",
+   "locator": "row 16",
+   "row": 16,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-07-07; from: amit.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004198; subject: Claim CL-26-0004198: approved; body: Approved for ₹18,050 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Amit Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 17",
+   "row": 17,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-07-12; from: arjun.gill@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001922; subject: Claim CL-26-0001922: approved; body: Approved for ₹11,700 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Arjun Gill"
+  },
+  {
+   "kind": "row",
+   "locator": "row 18",
+   "row": 18,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-07-16; from: arjun.gill@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001632; subject: Claim CL-26-0001632: approved; body: Approved for ₹31,700 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Arjun Gill"
+  },
+  {
+   "kind": "row",
+   "locator": "row 19",
+   "row": 19,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-07-18; from: divya.reddy@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002678; subject: Claim CL-26-0002678: approved; body: Approved for ₹8,050 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Divya Reddy"
+  },
+  {
+   "kind": "row",
+   "locator": "row 20",
+   "row": 20,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-07-20; from: kavya.pandey@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002608; subject: Claim CL-26-0002608: approved; body: Approved for ₹8,650 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Kavya Pandey"
+  },
+  {
+   "kind": "row",
+   "locator": "row 21",
+   "row": 21,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-07-21; from: nandini.chatterjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004368; subject: Claim CL-26-0004368: approved; body: Approved for ₹24,620 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Nandini Chatterjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 22",
+   "row": 22,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-07-25; from: lakshmi.bajaj@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004164; subject: Claim CL-26-0004164: rejected; body: The claim is rejected. Reason: Vehicle was used for hire or reward, which the policy excludes. Please inform the policyholder with the clause reference. Regards, Lakshmi Bajaj"
+  },
+  {
+   "kind": "row",
+   "locator": "row 23",
+   "row": 23,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-07-26; from: imran.mishra@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004883; subject: Claim CL-26-0004883: approved; body: Approved for ₹39,200 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Imran Mishra"
+  },
+  {
+   "kind": "row",
+   "locator": "row 24",
+   "row": 24,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-07-28; from: kavya.pandey@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002693; subject: Claim CL-26-0002693: approved; body: Approved for ₹26,340 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Kavya Pandey"
+  },
+  {
+   "kind": "row",
+   "locator": "row 25",
+   "row": 25,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-07-30; from: arjun.gill@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005396; subject: Claim CL-26-0005396: approved; body: Approved for ₹21,400 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Arjun Gill"
+  },
+  {
+   "kind": "row",
+   "locator": "row 26",
+   "row": 26,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-07-31; from: shruti.kamath@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003781; subject: Claim CL-26-0003781: approved; body: Approved for ₹43,200 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Shruti Kamath"
+  },
+  {
+   "kind": "row",
+   "locator": "row 27",
+   "row": 27,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-08-07; from: ananya.malhotra@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003534; subject: Claim CL-26-0003534: approved; body: Approved for ₹45,950 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Ananya Malhotra"
+  },
+  {
+   "kind": "row",
+   "locator": "row 28",
+   "row": 28,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-08-07; from: kavya.pandey@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004845; subject: Claim CL-26-0004845: approved; body: Approved for ₹9,050 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Kavya Pandey"
+  },
+  {
+   "kind": "row",
+   "locator": "row 29",
+   "row": 29,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-08-11; from: ananya.malhotra@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004572; subject: Claim CL-26-0004572: approved; body: Approved for ₹18,925 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Ananya Malhotra"
+  },
+  {
+   "kind": "row",
+   "locator": "row 30",
+   "row": 30,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-08-12; from: imran.iyer@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005421; subject: Claim CL-26-0005421: approved; body: Approved for ₹34,750 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Imran Iyer"
+  },
+  {
+   "kind": "row",
+   "locator": "row 31",
+   "row": 31,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-08-20; from: imran.iyer@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003408; subject: Claim CL-26-0003408: approved; body: Approved for ₹5,800 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Imran Iyer"
+  },
+  {
+   "kind": "row",
+   "locator": "row 32",
+   "row": 32,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-08-21; from: shruti.kamath@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004336; subject: Claim CL-26-0004336: approved; body: Approved for ₹36,825 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Shruti Kamath"
+  },
+  {
+   "kind": "row",
+   "locator": "row 33",
+   "row": 33,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-08-24; from: maria.patil@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004520; subject: Claim CL-26-0004520: approved; body: Approved for ₹23,790 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Maria Patil"
+  },
+  {
+   "kind": "row",
+   "locator": "row 34",
+   "row": 34,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-08-26; from: riya.menon@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005018; subject: Claim CL-26-0005018: approved; body: Approved for ₹6,190 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Riya Menon"
+  },
+  {
+   "kind": "row",
+   "locator": "row 35",
+   "row": 35,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-08-31; from: ananya.malhotra@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002406; subject: Claim CL-26-0002406: approved; body: Approved for ₹17,870 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Ananya Malhotra"
+  },
+  {
+   "kind": "row",
+   "locator": "row 36",
+   "row": 36,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-01; from: amit.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001074; subject: Claim CL-26-0001074: approved; body: Approved for ₹25,200 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Amit Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 37",
+   "row": 37,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-01; from: amit.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001687; subject: Claim CL-26-0001687: approved; body: Approved for ₹15,670 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Amit Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 38",
+   "row": 38,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-01; from: shruti.kamath@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003090; subject: Claim CL-26-0003090: approved; body: Approved for ₹26,950 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Shruti Kamath"
+  },
+  {
+   "kind": "row",
+   "locator": "row 39",
+   "row": 39,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-07; from: arjun.gill@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003230; subject: Claim CL-26-0003230: approved; body: Approved for ₹49,250 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Arjun Gill"
+  },
+  {
+   "kind": "row",
+   "locator": "row 40",
+   "row": 40,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-07; from: sanjay.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003744; subject: Claim CL-26-0003744: approved; body: Approved for ₹24,800 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Sanjay Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 41",
+   "row": 41,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-09; from: maria.patil@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004477; subject: Claim CL-26-0004477: approved; body: Approved for ₹56,500 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Maria Patil"
+  },
+  {
+   "kind": "row",
+   "locator": "row 42",
+   "row": 42,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-10; from: kavya.pandey@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002968; subject: Claim CL-26-0002968: approved; body: Approved for ₹34,940 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Kavya Pandey"
+  },
+  {
+   "kind": "row",
+   "locator": "row 43",
+   "row": 43,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-12; from: ananya.malhotra@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004394; subject: Claim CL-26-0004394: approved; body: Approved for ₹17,600 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Ananya Malhotra"
+  },
+  {
+   "kind": "row",
+   "locator": "row 44",
+   "row": 44,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-12; from: swati.kaur@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005096; subject: Claim CL-26-0005096: approved; body: Approved for ₹32,000 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Swati Kaur"
+  },
+  {
+   "kind": "row",
+   "locator": "row 45",
+   "row": 45,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-14; from: maria.patil@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005302; subject: Claim CL-26-0005302: approved; body: Approved for ₹11,250 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Maria Patil"
+  },
+  {
+   "kind": "row",
+   "locator": "row 46",
+   "row": 46,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-15; from: amit.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005314; subject: Claim CL-26-0005314: approved; body: Approved for ₹12,700 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Amit Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 47",
+   "row": 47,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-16; from: nandini.chatterjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001759; subject: Claim CL-26-0001759: approved; body: Approved for ₹9,170 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Nandini Chatterjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 48",
+   "row": 48,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-18; from: diya.gill@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001474; subject: Claim CL-26-0001474: approved; body: Approved for ₹38,465 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Diya Gill"
+  },
+  {
+   "kind": "row",
+   "locator": "row 49",
+   "row": 49,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-19; from: nandini.chatterjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005117; subject: Claim CL-26-0005117: approved; body: Approved for ₹15,170 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Nandini Chatterjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 50",
+   "row": 50,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-23; from: imran.mishra@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002427; subject: Claim CL-26-0002427: approved; body: Approved for ₹46,185 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Imran Mishra"
+  },
+  {
+   "kind": "row",
+   "locator": "row 51",
+   "row": 51,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-24; from: sanjay.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001354; subject: Claim CL-26-0001354: approved; body: Approved for ₹25,990 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Sanjay Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 52",
+   "row": 52,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-24; from: nandini.chatterjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003717; subject: Claim CL-26-0003717: approved; body: Approved for ₹2,750 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Nandini Chatterjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 53",
+   "row": 53,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-26; from: riya.menon@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003127; subject: Claim CL-26-0003127: approved; body: Approved for ₹26,025 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Riya Menon"
+  },
+  {
+   "kind": "row",
+   "locator": "row 54",
+   "row": 54,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-09-29; from: lakshmi.fernandes@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001658; subject: Claim CL-26-0001658: rejected; body: The claim is rejected. Reason: Driver did not hold a valid licence at the time of loss. Please inform the policyholder with the clause reference. Regards, Lakshmi Fernandes"
+  },
+  {
+   "kind": "row",
+   "locator": "row 55",
+   "row": 55,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-05; from: swati.kaur@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003240; subject: Claim CL-26-0003240: approved; body: Approved for ₹37,180 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Swati Kaur"
+  },
+  {
+   "kind": "row",
+   "locator": "row 56",
+   "row": 56,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-07; from: swati.kaur@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003479; subject: Claim CL-26-0003479: approved; body: Approved for ₹11,420 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Swati Kaur"
+  },
+  {
+   "kind": "row",
+   "locator": "row 57",
+   "row": 57,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-08; from: lakshmi.fernandes@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004217; subject: Claim CL-26-0004217: rejected; body: The claim is rejected. Reason: Vehicle was used for hire or reward, which the policy excludes. Please inform the policyholder with the clause reference. Regards, Lakshmi Fernandes"
+  },
+  {
+   "kind": "row",
+   "locator": "row 58",
+   "row": 58,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-10; from: amit.sharma@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003052; subject: Claim CL-26-0003052: approved; body: Approved for ₹11,280 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Amit Sharma"
+  },
+  {
+   "kind": "row",
+   "locator": "row 59",
+   "row": 59,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-10; from: arjun.gill@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005127; subject: Claim CL-26-0005127: approved; body: Approved for ₹22,615 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Arjun Gill"
+  },
+  {
+   "kind": "row",
+   "locator": "row 60",
+   "row": 60,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-11; from: zoya.deshpande@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001962; subject: Claim CL-26-0001962: rejected; body: The claim is rejected. Reason: Driver did not hold a valid licence at the time of loss. Please inform the policyholder with the clause reference. Regards, Zoya Deshpande"
+  },
+  {
+   "kind": "row",
+   "locator": "row 61",
+   "row": 61,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-12; from: arif.sharma@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004720; subject: Claim CL-26-0004720: approved; body: Approved for ₹2,96,500 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Arif Sharma"
+  },
+  {
+   "kind": "row",
+   "locator": "row 62",
+   "row": 62,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-14; from: pranav.rao@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001600; subject: Claim CL-26-0001600: approved; body: Approved for ₹28,360 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Pranav Rao"
+  },
+  {
+   "kind": "row",
+   "locator": "row 63",
+   "row": 63,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-15; from: imran.iyer@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003726; subject: Claim CL-26-0003726: approved; body: Approved for ₹62,200 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Imran Iyer"
+  },
+  {
+   "kind": "row",
+   "locator": "row 64",
+   "row": 64,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-15; from: sanjay.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005058; subject: Claim CL-26-0005058: approved; body: Approved for ₹52,730 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Sanjay Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 65",
+   "row": 65,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-16; from: maria.patil@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003155; subject: Claim CL-26-0003155: approved; body: Approved for ₹30,230 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Maria Patil"
+  },
+  {
+   "kind": "row",
+   "locator": "row 66",
+   "row": 66,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-17; from: riya.menon@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001852; subject: Claim CL-26-0001852: approved; body: Approved for ₹22,625 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Riya Menon"
+  },
+  {
+   "kind": "row",
+   "locator": "row 67",
+   "row": 67,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-18; from: manoj.gupta@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002865; subject: Claim CL-26-0002865: approved; body: Approved for ₹36,860 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Manoj Gupta"
+  },
+  {
+   "kind": "row",
+   "locator": "row 68",
+   "row": 68,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-20; from: sanjay.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003193; subject: Claim CL-26-0003193: approved; body: Approved for ₹28,440 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Sanjay Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 69",
+   "row": 69,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-22; from: sanjay.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003816; subject: Claim CL-26-0003816: approved; body: Approved for ₹31,600 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Sanjay Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 70",
+   "row": 70,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-26; from: riya.menon@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003810; subject: Claim CL-26-0003810: approved; body: Approved for ₹15,800 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Riya Menon"
+  },
+  {
+   "kind": "row",
+   "locator": "row 71",
+   "row": 71,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-26; from: manoj.gupta@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004682; subject: Claim CL-26-0004682: approved; body: Approved for ₹11,020 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Manoj Gupta"
+  },
+  {
+   "kind": "row",
+   "locator": "row 72",
+   "row": 72,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-27; from: nikhil.bose@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002162; subject: Claim CL-26-0002162: rejected; body: The claim is rejected. Reason: Vehicle was used for hire or reward, which the policy excludes. Please inform the policyholder with the clause reference. Regards, Nikhil Bose"
+  },
+  {
+   "kind": "row",
+   "locator": "row 73",
+   "row": 73,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-27; from: nandini.chatterjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002647; subject: Claim CL-26-0002647: approved; body: Approved for ₹21,150 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Nandini Chatterjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 74",
+   "row": 74,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-27; from: divya.reddy@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003045; subject: Claim CL-26-0003045: approved; body: Approved for ₹33,165 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Divya Reddy"
+  },
+  {
+   "kind": "row",
+   "locator": "row 75",
+   "row": 75,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-28; from: swati.kaur@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004530; subject: Claim CL-26-0004530: approved; body: Approved for ₹23,860 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Swati Kaur"
+  },
+  {
+   "kind": "row",
+   "locator": "row 76",
+   "row": 76,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-29; from: swati.kaur@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001216; subject: Claim CL-26-0001216: approved; body: Approved for ₹41,700 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Swati Kaur"
+  },
+  {
+   "kind": "row",
+   "locator": "row 77",
+   "row": 77,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-10-31; from: shruti.kamath@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001677; subject: Claim CL-26-0001677: approved; body: Approved for ₹26,800 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Shruti Kamath"
+  },
+  {
+   "kind": "row",
+   "locator": "row 78",
+   "row": 78,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-01; from: zoya.kulkarni@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003956; subject: Claim CL-26-0003956: approved; body: Approved for ₹13,150 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Zoya Kulkarni"
+  },
+  {
+   "kind": "row",
+   "locator": "row 79",
+   "row": 79,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-01; from: pranav.rao@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004988; subject: Claim CL-26-0004988: approved; body: Approved for ₹24,030 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Pranav Rao"
+  },
+  {
+   "kind": "row",
+   "locator": "row 80",
+   "row": 80,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-04; from: zoya.deshpande@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005022; subject: Claim CL-26-0005022: rejected; body: The claim is rejected. Reason: Vehicle was used for hire or reward, which the policy excludes. Please inform the policyholder with the clause reference. Regards, Zoya Deshpande"
+  },
+  {
+   "kind": "row",
+   "locator": "row 81",
+   "row": 81,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-06; from: riya.menon@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005544; subject: Claim CL-26-0005544: approved; body: Approved for ₹29,100 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Riya Menon"
+  },
+  {
+   "kind": "row",
+   "locator": "row 82",
+   "row": 82,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-07; from: maria.patil@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002184; subject: Claim CL-26-0002184: approved; body: Approved for ₹20,600 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Maria Patil"
+  },
+  {
+   "kind": "row",
+   "locator": "row 83",
+   "row": 83,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-07; from: arjun.gill@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003149; subject: Claim CL-26-0003149: approved; body: Approved for ₹38,400 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Arjun Gill"
+  },
+  {
+   "kind": "row",
+   "locator": "row 84",
+   "row": 84,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-07; from: shruti.kamath@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004062; subject: Claim CL-26-0004062: approved; body: Approved for ₹31,500 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Shruti Kamath"
+  },
+  {
+   "kind": "row",
+   "locator": "row 85",
+   "row": 85,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-07; from: pranav.rao@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005187; subject: Claim CL-26-0005187: approved; body: Approved for ₹36,860 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Pranav Rao"
+  },
+  {
+   "kind": "row",
+   "locator": "row 86",
+   "row": 86,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-09; from: swati.kaur@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001925; subject: Claim CL-26-0001925: approved; body: Approved for ₹21,700 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Swati Kaur"
+  },
+  {
+   "kind": "row",
+   "locator": "row 87",
+   "row": 87,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-10; from: imran.mishra@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001541; subject: Claim CL-26-0001541: approved; body: Approved for ₹32,420 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Imran Mishra"
+  },
+  {
+   "kind": "row",
+   "locator": "row 88",
+   "row": 88,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-13; from: pranav.rao@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001030; subject: Claim CL-26-0001030: approved; body: Approved for ₹30,640 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Pranav Rao"
+  },
+  {
+   "kind": "row",
+   "locator": "row 89",
+   "row": 89,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-13; from: manoj.gupta@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004015; subject: Claim CL-26-0004015: approved; body: Approved for ₹33,400 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Manoj Gupta"
+  },
+  {
+   "kind": "row",
+   "locator": "row 90",
+   "row": 90,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-15; from: arjun.gill@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001282; subject: Claim CL-26-0001282: approved; body: Approved for ₹18,500 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Arjun Gill"
+  },
+  {
+   "kind": "row",
+   "locator": "row 91",
+   "row": 91,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-15; from: shruti.kamath@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003519; subject: Claim CL-26-0003519: approved; body: Approved for ₹9,200 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Shruti Kamath"
+  },
+  {
+   "kind": "row",
+   "locator": "row 92",
+   "row": 92,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-15; from: ananya.malhotra@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005181; subject: Claim CL-26-0005181: approved; body: Approved for ₹7,600 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Ananya Malhotra"
+  },
+  {
+   "kind": "row",
+   "locator": "row 93",
+   "row": 93,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-16; from: zoya.kulkarni@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003016; subject: Claim CL-26-0003016: approved; body: Approved for ₹47,400 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Zoya Kulkarni"
+  },
+  {
+   "kind": "row",
+   "locator": "row 94",
+   "row": 94,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-16; from: riya.menon@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003767; subject: Claim CL-26-0003767: approved; body: Approved for ₹14,550 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Riya Menon"
+  },
+  {
+   "kind": "row",
+   "locator": "row 95",
+   "row": 95,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-16; from: arjun.gill@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004340; subject: Claim CL-26-0004340: approved; body: Approved for ₹6,410 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Arjun Gill"
+  },
+  {
+   "kind": "row",
+   "locator": "row 96",
+   "row": 96,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-17; from: nikhil.bose@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002816; subject: Claim CL-26-0002816: rejected; body: The claim is rejected. Reason: Driver did not hold a valid licence at the time of loss. Please inform the policyholder with the clause reference. Regards, Nikhil Bose"
+  },
+  {
+   "kind": "row",
+   "locator": "row 97",
+   "row": 97,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-17; from: amit.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003006; subject: Claim CL-26-0003006: approved; body: Approved for ₹20,800 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Amit Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 98",
+   "row": 98,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-18; from: manoj.gupta@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002416; subject: Claim CL-26-0002416: approved; body: Approved for ₹11,200 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Manoj Gupta"
+  },
+  {
+   "kind": "row",
+   "locator": "row 99",
+   "row": 99,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-19; from: nandini.chatterjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001117; subject: Claim CL-26-0001117: approved; body: Approved for ₹5,400 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Nandini Chatterjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 100",
+   "row": 100,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-19; from: maria.patil@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004196; subject: Claim CL-26-0004196: approved; body: Approved for ₹45,000 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Maria Patil"
+  },
+  {
+   "kind": "row",
+   "locator": "row 101",
+   "row": 101,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-19; from: maria.patil@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004479; subject: Claim CL-26-0004479: approved; body: Approved for ₹21,650 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Maria Patil"
+  },
+  {
+   "kind": "row",
+   "locator": "row 102",
+   "row": 102,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-19; from: diya.gill@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004485; subject: Claim CL-26-0004485: approved; body: Approved for ₹6,620 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Diya Gill"
+  },
+  {
+   "kind": "row",
+   "locator": "row 103",
+   "row": 103,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-20; from: riya.menon@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001696; subject: Claim CL-26-0001696: approved; body: Approved for ₹64,300 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Riya Menon"
+  },
+  {
+   "kind": "row",
+   "locator": "row 104",
+   "row": 104,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-20; from: imran.mishra@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005237; subject: Claim CL-26-0005237: approved; body: Approved for ₹12,920 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Imran Mishra"
+  },
+  {
+   "kind": "row",
+   "locator": "row 105",
+   "row": 105,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-22; from: zoya.kulkarni@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005437; subject: Claim CL-26-0005437: approved; body: Approved for ₹64,200 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Zoya Kulkarni"
+  },
+  {
+   "kind": "row",
+   "locator": "row 106",
+   "row": 106,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-22; from: shruti.kamath@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005478; subject: Claim CL-26-0005478: approved; body: Approved for ₹36,230 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Shruti Kamath"
+  },
+  {
+   "kind": "row",
+   "locator": "row 107",
+   "row": 107,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-23; from: lakshmi.fernandes@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004428; subject: Claim CL-26-0004428: rejected; body: The claim is rejected. Reason: Vehicle was used for hire or reward, which the policy excludes. Please inform the policyholder with the clause reference. Regards, Lakshmi Fernandes"
+  },
+  {
+   "kind": "row",
+   "locator": "row 108",
+   "row": 108,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-23; from: amit.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004637; subject: Claim CL-26-0004637: approved; body: Approved for ₹32,850 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Amit Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 109",
+   "row": 109,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-24; from: pranav.rao@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001337; subject: Claim CL-26-0001337: approved; body: Approved for ₹26,900 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Pranav Rao"
+  },
+  {
+   "kind": "row",
+   "locator": "row 110",
+   "row": 110,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-26; from: imran.mishra@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003119; subject: Claim CL-26-0003119: approved; body: Approved for ₹17,900 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Imran Mishra"
+  },
+  {
+   "kind": "row",
+   "locator": "row 111",
+   "row": 111,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-28; from: maria.patil@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003614; subject: Claim CL-26-0003614: approved; body: Approved for ₹25,320 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Maria Patil"
+  },
+  {
+   "kind": "row",
+   "locator": "row 112",
+   "row": 112,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-28; from: divya.reddy@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003708; subject: Claim CL-26-0003708: approved; body: Approved for ₹29,000 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Divya Reddy"
+  },
+  {
+   "kind": "row",
+   "locator": "row 113",
+   "row": 113,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-11-29; from: divya.reddy@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004139; subject: Claim CL-26-0004139: approved; body: Approved for ₹25,850 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Divya Reddy"
+  },
+  {
+   "kind": "row",
+   "locator": "row 114",
+   "row": 114,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-01; from: swati.kaur@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003298; subject: Claim CL-26-0003298: approved; body: Approved for ₹13,300 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Swati Kaur"
+  },
+  {
+   "kind": "row",
+   "locator": "row 115",
+   "row": 115,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-01; from: nandini.chatterjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003474; subject: Claim CL-26-0003474: approved; body: Approved for ₹27,700 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Nandini Chatterjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 116",
+   "row": 116,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-02; from: amit.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004141; subject: Claim CL-26-0004141: approved; body: Approved for ₹25,500 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Amit Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 117",
+   "row": 117,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-02; from: arjun.gill@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004235; subject: Claim CL-26-0004235: approved; body: Approved for ₹25,500 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Arjun Gill"
+  },
+  {
+   "kind": "row",
+   "locator": "row 118",
+   "row": 118,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-02; from: amit.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005183; subject: Claim CL-26-0005183: approved; body: Approved for ₹11,900 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Amit Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 119",
+   "row": 119,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-02; from: divya.reddy@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005272; subject: Claim CL-26-0005272: approved; body: Approved for ₹40,250 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Divya Reddy"
+  },
+  {
+   "kind": "row",
+   "locator": "row 120",
+   "row": 120,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-03; from: sanjay.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001391; subject: Claim CL-26-0001391: approved; body: Approved for ₹27,800 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Sanjay Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 121",
+   "row": 121,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-04; from: amit.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001981; subject: Claim CL-26-0001981: approved; body: Approved for ₹21,870 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Amit Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 122",
+   "row": 122,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-05; from: manoj.gupta@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002539; subject: Claim CL-26-0002539: approved; body: Approved for ₹31,200 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Manoj Gupta"
+  },
+  {
+   "kind": "row",
+   "locator": "row 123",
+   "row": 123,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-06; from: ananya.malhotra@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004091; subject: Claim CL-26-0004091: approved; body: Approved for ₹39,000 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Ananya Malhotra"
+  },
+  {
+   "kind": "row",
+   "locator": "row 124",
+   "row": 124,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-07; from: sanjay.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002999; subject: Claim CL-26-0002999: approved; body: Approved for ₹16,700 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Sanjay Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 125",
+   "row": 125,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-07; from: zoya.kulkarni@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003170; subject: Claim CL-26-0003170: approved; body: Approved for ₹14,200 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Zoya Kulkarni"
+  },
+  {
+   "kind": "row",
+   "locator": "row 126",
+   "row": 126,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-07; from: imran.mishra@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003768; subject: Claim CL-26-0003768: approved; body: Approved for ₹18,450 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Imran Mishra"
+  },
+  {
+   "kind": "row",
+   "locator": "row 127",
+   "row": 127,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-08; from: shruti.kamath@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001972; subject: Claim CL-26-0001972: approved; body: Approved for ₹29,170 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Shruti Kamath"
+  },
+  {
+   "kind": "row",
+   "locator": "row 128",
+   "row": 128,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-08; from: imran.iyer@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002504; subject: Claim CL-26-0002504: approved; body: Approved for ₹27,420 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Imran Iyer"
+  },
+  {
+   "kind": "row",
+   "locator": "row 129",
+   "row": 129,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-08; from: zoya.kulkarni@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0005309; subject: Claim CL-26-0005309: approved; body: Approved for ₹58,050 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Zoya Kulkarni"
+  },
+  {
+   "kind": "row",
+   "locator": "row 130",
+   "row": 130,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-09; from: manoj.gupta@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003407; subject: Claim CL-26-0003407: approved; body: Approved for ₹5,350 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Manoj Gupta"
+  },
+  {
+   "kind": "row",
+   "locator": "row 131",
+   "row": 131,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-09; from: kavya.pandey@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004741; subject: Claim CL-26-0004741: approved; body: Approved for ₹30,080 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Kavya Pandey"
+  },
+  {
+   "kind": "row",
+   "locator": "row 132",
+   "row": 132,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-11; from: manoj.gupta@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002288; subject: Claim CL-26-0002288: approved; body: Approved for ₹11,940 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Manoj Gupta"
+  },
+  {
+   "kind": "row",
+   "locator": "row 133",
+   "row": 133,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-12; from: pranav.rao@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003682; subject: Claim CL-26-0003682: approved; body: Approved for ₹10,320 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Pranav Rao"
+  },
+  {
+   "kind": "row",
+   "locator": "row 134",
+   "row": 134,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-14; from: shruti.kamath@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001288; subject: Claim CL-26-0001288: approved; body: Approved for ₹41,980 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Shruti Kamath"
+  },
+  {
+   "kind": "row",
+   "locator": "row 135",
+   "row": 135,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-14; from: amit.sharma@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002346; subject: Claim CL-26-0002346: approved; body: Approved for ₹39,100 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Amit Sharma"
+  },
+  {
+   "kind": "row",
+   "locator": "row 136",
+   "row": 136,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-14; from: divya.reddy@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002700; subject: Claim CL-26-0002700: approved; body: Approved for ₹44,430 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Divya Reddy"
+  },
+  {
+   "kind": "row",
+   "locator": "row 137",
+   "row": 137,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-14; from: manoj.gupta@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003178; subject: Claim CL-26-0003178: approved; body: Approved for ₹17,055 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Manoj Gupta"
+  },
+  {
+   "kind": "row",
+   "locator": "row 138",
+   "row": 138,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-14; from: arjun.gill@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0003291; subject: Claim CL-26-0003291: approved; body: Approved for ₹38,710 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Arjun Gill"
+  },
+  {
+   "kind": "row",
+   "locator": "row 139",
+   "row": 139,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-15; from: imran.iyer@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0001120; subject: Claim CL-26-0001120: approved; body: Approved for ₹12,860 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Imran Iyer"
+  },
+  {
+   "kind": "row",
+   "locator": "row 140",
+   "row": 140,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-16; from: sanjay.banerjee@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0002757; subject: Claim CL-26-0002757: approved; body: Approved for ₹33,555 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Sanjay Banerjee"
+  },
+  {
+   "kind": "row",
+   "locator": "row 141",
+   "row": 141,
+   "sheet": null,
+   "status": null,
+   "text": "sent_on: 2026-12-17; from: divya.reddy@lanesure.example; to: claims.desk@lanesure.example; claim_no: CL-26-0004872; subject: Claim CL-26-0004872: approved; body: Approved for ₹58,850 after depreciation and deductibles as per the governing wording. Please process the payment. Regards, Divya Reddy"
+  }
+ ],
+ "flags": [],
+ "ocr_confidence": null,
+ "read_method": "text",
+ "readable": true
+}

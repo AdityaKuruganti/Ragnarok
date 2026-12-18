@@ -1,0 +1,977 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 1",
+   "row": 1,
+   "sheet": "Network",
+   "status": null,
+   "text": "LaneSure network garages as of 1 November 2026"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 3",
+   "row": 3,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-101; garage_name: Sai Motors Mumbai; city: Mumbai; cashless: Yes; network_since: 2021-04"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 4",
+   "row": 4,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-102; garage_name: Shree Auto Works Pune; city: Pune; cashless: Yes; network_since: 2019-05"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 5",
+   "row": 5,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-103; garage_name: Pioneer Car Care Bengaluru; city: Bengaluru; cashless: Yes; network_since: 2023-10"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 6",
+   "row": 6,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-104; garage_name: Ganesh Automobiles Hyderabad; city: Hyderabad; cashless: Yes; network_since: 2023-11"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 7",
+   "row": 7,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-105; garage_name: Metro Body Shop Chennai; city: Chennai; cashless: Yes; network_since: 2019-05"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 8",
+   "row": 8,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-106; garage_name: Royal Motor Garage Delhi; city: Delhi; cashless: No; network_since: 2022-03"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 9",
+   "row": 9,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-107; garage_name: Speedfix Auto Kolhapur; city: Kolhapur; cashless: Yes; network_since: 2020-09"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 10",
+   "row": 10,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-108; garage_name: Prime Wheels Service Satara; city: Satara; cashless: Yes; network_since: 2022-03"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 11",
+   "row": 11,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-109; garage_name: Highway Auto Clinic Nashik; city: Nashik; cashless: Yes; network_since: 2019-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 12",
+   "row": 12,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-110; garage_name: Galaxy Car Works Mysuru; city: Mysuru; cashless: Yes; network_since: 2021-09"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 13",
+   "row": 13,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-111; garage_name: Sai Motors Coimbatore; city: Coimbatore; cashless: Yes; network_since: 2020-04"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 14",
+   "row": 14,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-112; garage_name: Shree Auto Works Goa; city: Goa; cashless: No; network_since: 2020-12"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 15",
+   "row": 15,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-113; garage_name: Pioneer Car Care Mumbai; city: Mumbai; cashless: Yes; network_since: 2022-10"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 16",
+   "row": 16,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-114; garage_name: Ganesh Automobiles Pune; city: Pune; cashless: Yes; network_since: 2019-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 17",
+   "row": 17,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-115; garage_name: Metro Body Shop Bengaluru; city: Bengaluru; cashless: Yes; network_since: 2024-12"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 18",
+   "row": 18,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-116; garage_name: Royal Motor Garage Hyderabad; city: Hyderabad; cashless: Yes; network_since: 2021-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 19",
+   "row": 19,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-117; garage_name: Speedfix Auto Chennai; city: Chennai; cashless: No; network_since: 2022-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 20",
+   "row": 20,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-118; garage_name: Prime Wheels Service Delhi; city: Delhi; cashless: Yes; network_since: 2023-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 21",
+   "row": 21,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-119; garage_name: Highway Auto Clinic Kolhapur; city: Kolhapur; cashless: Yes; network_since: 2024-09"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 22",
+   "row": 22,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-120; garage_name: Galaxy Car Works Satara; city: Satara; cashless: Yes; network_since: 2021-09"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 23",
+   "row": 23,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-121; garage_name: Sai Motors Nashik; city: Nashik; cashless: No; network_since: 2022-10"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 24",
+   "row": 24,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-122; garage_name: Shree Auto Works Mysuru; city: Mysuru; cashless: Yes; network_since: 2023-04"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 25",
+   "row": 25,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-123; garage_name: Pioneer Car Care Coimbatore; city: Coimbatore; cashless: Yes; network_since: 2022-07"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 26",
+   "row": 26,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-124; garage_name: Ganesh Automobiles Goa; city: Goa; cashless: Yes; network_since: 2022-01"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 27",
+   "row": 27,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-125; garage_name: Metro Body Shop Mumbai; city: Mumbai; cashless: Yes; network_since: 2019-01"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 28",
+   "row": 28,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-126; garage_name: Royal Motor Garage Pune; city: Pune; cashless: Yes; network_since: 2019-12"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 29",
+   "row": 29,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-127; garage_name: Speedfix Auto Bengaluru; city: Bengaluru; cashless: Yes; network_since: 2022-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 30",
+   "row": 30,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-128; garage_name: Prime Wheels Service Hyderabad; city: Hyderabad; cashless: Yes; network_since: 2023-10"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 31",
+   "row": 31,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-129; garage_name: Highway Auto Clinic Chennai; city: Chennai; cashless: Yes; network_since: 2019-11"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 32",
+   "row": 32,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-130; garage_name: Galaxy Car Works Delhi; city: Delhi; cashless: Yes; network_since: 2024-11"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 33",
+   "row": 33,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-131; garage_name: Sai Motors Kolhapur; city: Kolhapur; cashless: No; network_since: 2021-09"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 34",
+   "row": 34,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-132; garage_name: Shree Auto Works Satara; city: Satara; cashless: No; network_since: 2022-06"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 35",
+   "row": 35,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-133; garage_name: Pioneer Car Care Nashik; city: Nashik; cashless: Yes; network_since: 2022-10"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 36",
+   "row": 36,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-134; garage_name: Ganesh Automobiles Mysuru; city: Mysuru; cashless: No; network_since: 2022-03"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 37",
+   "row": 37,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-135; garage_name: Metro Body Shop Coimbatore; city: Coimbatore; cashless: Yes; network_since: 2019-12"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 38",
+   "row": 38,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-136; garage_name: Royal Motor Garage Goa; city: Goa; cashless: No; network_since: 2019-11"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 39",
+   "row": 39,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-137; garage_name: Speedfix Auto Mumbai; city: Mumbai; cashless: Yes; network_since: 2019-07"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 40",
+   "row": 40,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-138; garage_name: Prime Wheels Service Pune; city: Pune; cashless: Yes; network_since: 2019-03"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 41",
+   "row": 41,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-139; garage_name: Highway Auto Clinic Bengaluru; city: Bengaluru; cashless: Yes; network_since: 2020-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 42",
+   "row": 42,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-140; garage_name: Galaxy Car Works Hyderabad; city: Hyderabad; cashless: Yes; network_since: 2020-01"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 43",
+   "row": 43,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-141; garage_name: Sai Motors Chennai; city: Chennai; cashless: No; network_since: 2020-11"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 44",
+   "row": 44,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-142; garage_name: Shree Auto Works Delhi; city: Delhi; cashless: Yes; network_since: 2022-10"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 45",
+   "row": 45,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-143; garage_name: Pioneer Car Care Kolhapur; city: Kolhapur; cashless: Yes; network_since: 2023-07"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 46",
+   "row": 46,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-144; garage_name: Ganesh Automobiles Satara; city: Satara; cashless: Yes; network_since: 2021-10"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 47",
+   "row": 47,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-145; garage_name: Metro Body Shop Nashik; city: Nashik; cashless: Yes; network_since: 2019-08"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 48",
+   "row": 48,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-146; garage_name: Royal Motor Garage Mysuru; city: Mysuru; cashless: Yes; network_since: 2021-09"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 49",
+   "row": 49,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-147; garage_name: Speedfix Auto Coimbatore; city: Coimbatore; cashless: Yes; network_since: 2022-04"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 50",
+   "row": 50,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-148; garage_name: Prime Wheels Service Goa; city: Goa; cashless: No; network_since: 2022-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 51",
+   "row": 51,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-149; garage_name: Highway Auto Clinic Mumbai; city: Mumbai; cashless: No; network_since: 2024-03"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 52",
+   "row": 52,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-150; garage_name: Galaxy Car Works Pune; city: Pune; cashless: No; network_since: 2024-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 53",
+   "row": 53,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-151; garage_name: Sai Motors Bengaluru; city: Bengaluru; cashless: Yes; network_since: 2024-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 54",
+   "row": 54,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-152; garage_name: Shree Auto Works Hyderabad; city: Hyderabad; cashless: Yes; network_since: 2020-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 55",
+   "row": 55,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-153; garage_name: Pioneer Car Care Chennai; city: Chennai; cashless: Yes; network_since: 2022-05"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 56",
+   "row": 56,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-154; garage_name: Ganesh Automobiles Delhi; city: Delhi; cashless: Yes; network_since: 2022-09"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 57",
+   "row": 57,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-155; garage_name: Metro Body Shop Kolhapur; city: Kolhapur; cashless: Yes; network_since: 2022-04"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 58",
+   "row": 58,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-156; garage_name: Royal Motor Garage Satara; city: Satara; cashless: Yes; network_since: 2024-07"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 59",
+   "row": 59,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-157; garage_name: Speedfix Auto Nashik; city: Nashik; cashless: Yes; network_since: 2021-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 60",
+   "row": 60,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-158; garage_name: Prime Wheels Service Mysuru; city: Mysuru; cashless: Yes; network_since: 2021-06"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 61",
+   "row": 61,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-159; garage_name: Highway Auto Clinic Coimbatore; city: Coimbatore; cashless: Yes; network_since: 2021-06"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 62",
+   "row": 62,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-160; garage_name: Galaxy Car Works Goa; city: Goa; cashless: Yes; network_since: 2024-08"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 63",
+   "row": 63,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-161; garage_name: Sai Motors Mumbai; city: Mumbai; cashless: Yes; network_since: 2024-09"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 64",
+   "row": 64,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-162; garage_name: Shree Auto Works Pune; city: Pune; cashless: Yes; network_since: 2023-07"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 65",
+   "row": 65,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-163; garage_name: Pioneer Car Care Bengaluru; city: Bengaluru; cashless: Yes; network_since: 2021-07"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 66",
+   "row": 66,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-164; garage_name: Ganesh Automobiles Hyderabad; city: Hyderabad; cashless: Yes; network_since: 2023-12"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 67",
+   "row": 67,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-165; garage_name: Metro Body Shop Chennai; city: Chennai; cashless: Yes; network_since: 2019-05"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 68",
+   "row": 68,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-166; garage_name: Royal Motor Garage Delhi; city: Delhi; cashless: Yes; network_since: 2020-03"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 69",
+   "row": 69,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-167; garage_name: Speedfix Auto Kolhapur; city: Kolhapur; cashless: Yes; network_since: 2024-01"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 70",
+   "row": 70,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-168; garage_name: Prime Wheels Service Satara; city: Satara; cashless: Yes; network_since: 2023-10"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 71",
+   "row": 71,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-169; garage_name: Highway Auto Clinic Nashik; city: Nashik; cashless: Yes; network_since: 2024-10"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 72",
+   "row": 72,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-170; garage_name: Galaxy Car Works Mysuru; city: Mysuru; cashless: No; network_since: 2019-12"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 73",
+   "row": 73,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-171; garage_name: Sai Motors Coimbatore; city: Coimbatore; cashless: Yes; network_since: 2019-11"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 74",
+   "row": 74,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-172; garage_name: Shree Auto Works Goa; city: Goa; cashless: Yes; network_since: 2020-05"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 75",
+   "row": 75,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-173; garage_name: Pioneer Car Care Mumbai; city: Mumbai; cashless: Yes; network_since: 2024-06"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 76",
+   "row": 76,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-174; garage_name: Ganesh Automobiles Pune; city: Pune; cashless: No; network_since: 2023-12"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 77",
+   "row": 77,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-175; garage_name: Metro Body Shop Bengaluru; city: Bengaluru; cashless: Yes; network_since: 2022-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 78",
+   "row": 78,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-176; garage_name: Royal Motor Garage Hyderabad; city: Hyderabad; cashless: Yes; network_since: 2021-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 79",
+   "row": 79,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-177; garage_name: Speedfix Auto Chennai; city: Chennai; cashless: Yes; network_since: 2024-10"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 80",
+   "row": 80,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-178; garage_name: Prime Wheels Service Delhi; city: Delhi; cashless: Yes; network_since: 2019-01"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 81",
+   "row": 81,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-179; garage_name: Highway Auto Clinic Kolhapur; city: Kolhapur; cashless: Yes; network_since: 2020-08"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 82",
+   "row": 82,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-180; garage_name: Galaxy Car Works Satara; city: Satara; cashless: Yes; network_since: 2023-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 83",
+   "row": 83,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-181; garage_name: Sai Motors Nashik; city: Nashik; cashless: Yes; network_since: 2019-01"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 84",
+   "row": 84,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-182; garage_name: Shree Auto Works Mysuru; city: Mysuru; cashless: Yes; network_since: 2020-01"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 85",
+   "row": 85,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-183; garage_name: Pioneer Car Care Coimbatore; city: Coimbatore; cashless: Yes; network_since: 2024-05"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 86",
+   "row": 86,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-184; garage_name: Ganesh Automobiles Goa; city: Goa; cashless: Yes; network_since: 2021-11"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 87",
+   "row": 87,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-185; garage_name: Metro Body Shop Mumbai; city: Mumbai; cashless: Yes; network_since: 2020-09"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 88",
+   "row": 88,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-186; garage_name: Royal Motor Garage Pune; city: Pune; cashless: Yes; network_since: 2019-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 89",
+   "row": 89,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-187; garage_name: Speedfix Auto Bengaluru; city: Bengaluru; cashless: No; network_since: 2024-07"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 90",
+   "row": 90,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-188; garage_name: Prime Wheels Service Hyderabad; city: Hyderabad; cashless: Yes; network_since: 2019-03"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 91",
+   "row": 91,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-189; garage_name: Highway Auto Clinic Chennai; city: Chennai; cashless: Yes; network_since: 2020-09"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 92",
+   "row": 92,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-190; garage_name: Galaxy Car Works Delhi; city: Delhi; cashless: Yes; network_since: 2024-06"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 93",
+   "row": 93,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-191; garage_name: Sai Motors Kolhapur; city: Kolhapur; cashless: Yes; network_since: 2020-04"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 94",
+   "row": 94,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-192; garage_name: Shree Auto Works Satara; city: Satara; cashless: Yes; network_since: 2022-10"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 95",
+   "row": 95,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-193; garage_name: Pioneer Car Care Nashik; city: Nashik; cashless: Yes; network_since: 2024-09"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 96",
+   "row": 96,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-194; garage_name: Ganesh Automobiles Mysuru; city: Mysuru; cashless: Yes; network_since: 2022-12"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 97",
+   "row": 97,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-195; garage_name: Metro Body Shop Coimbatore; city: Coimbatore; cashless: No; network_since: 2023-11"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 98",
+   "row": 98,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-196; garage_name: Royal Motor Garage Goa; city: Goa; cashless: Yes; network_since: 2021-11"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 99",
+   "row": 99,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-197; garage_name: Speedfix Auto Mumbai; city: Mumbai; cashless: Yes; network_since: 2021-11"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 100",
+   "row": 100,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-198; garage_name: Prime Wheels Service Pune; city: Pune; cashless: Yes; network_since: 2023-09"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 101",
+   "row": 101,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-199; garage_name: Highway Auto Clinic Bengaluru; city: Bengaluru; cashless: Yes; network_since: 2024-04"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 102",
+   "row": 102,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-200; garage_name: Galaxy Car Works Hyderabad; city: Hyderabad; cashless: Yes; network_since: 2020-03"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 103",
+   "row": 103,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-201; garage_name: Sai Motors Chennai; city: Chennai; cashless: Yes; network_since: 2020-05"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 104",
+   "row": 104,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-202; garage_name: Shree Auto Works Delhi; city: Delhi; cashless: Yes; network_since: 2022-05"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 105",
+   "row": 105,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-203; garage_name: Pioneer Car Care Kolhapur; city: Kolhapur; cashless: Yes; network_since: 2020-12"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 106",
+   "row": 106,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-204; garage_name: Ganesh Automobiles Satara; city: Satara; cashless: Yes; network_since: 2022-10"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 107",
+   "row": 107,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-205; garage_name: Metro Body Shop Nashik; city: Nashik; cashless: Yes; network_since: 2021-05"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 108",
+   "row": 108,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-206; garage_name: Royal Motor Garage Mysuru; city: Mysuru; cashless: Yes; network_since: 2019-05"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 109",
+   "row": 109,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-207; garage_name: Speedfix Auto Coimbatore; city: Coimbatore; cashless: Yes; network_since: 2022-09"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 110",
+   "row": 110,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-208; garage_name: Prime Wheels Service Goa; city: Goa; cashless: Yes; network_since: 2022-12"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 111",
+   "row": 111,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-209; garage_name: Highway Auto Clinic Mumbai; city: Mumbai; cashless: Yes; network_since: 2019-11"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 112",
+   "row": 112,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-210; garage_name: Galaxy Car Works Pune; city: Pune; cashless: Yes; network_since: 2023-06"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 113",
+   "row": 113,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-211; garage_name: Sai Motors Bengaluru; city: Bengaluru; cashless: Yes; network_since: 2022-03"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 114",
+   "row": 114,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-212; garage_name: Shree Auto Works Hyderabad; city: Hyderabad; cashless: Yes; network_since: 2023-07"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 115",
+   "row": 115,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-213; garage_name: Pioneer Car Care Chennai; city: Chennai; cashless: Yes; network_since: 2021-01"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 116",
+   "row": 116,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-214; garage_name: Ganesh Automobiles Delhi; city: Delhi; cashless: Yes; network_since: 2021-05"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 117",
+   "row": 117,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-215; garage_name: Metro Body Shop Kolhapur; city: Kolhapur; cashless: Yes; network_since: 2022-11"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 118",
+   "row": 118,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-216; garage_name: Royal Motor Garage Satara; city: Satara; cashless: Yes; network_since: 2023-02"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 119",
+   "row": 119,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-217; garage_name: Speedfix Auto Nashik; city: Nashik; cashless: Yes; network_since: 2021-11"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 120",
+   "row": 120,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-218; garage_name: Prime Wheels Service Mysuru; city: Mysuru; cashless: Yes; network_since: 2019-06"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 121",
+   "row": 121,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-219; garage_name: Highway Auto Clinic Coimbatore; city: Coimbatore; cashless: Yes; network_since: 2019-08"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Network, row 122",
+   "row": 122,
+   "sheet": "Network",
+   "status": null,
+   "text": "garage_id: G-220; garage_name: Galaxy Car Works Goa; city: Goa; cashless: Yes; network_since: 2020-03"
+  }
+ ],
+ "flags": [],
+ "ocr_confidence": null,
+ "read_method": "text",
+ "readable": true
+}

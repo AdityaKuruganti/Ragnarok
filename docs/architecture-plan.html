@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAGnarök architecture plan</title>
+<meta name="claude:search" content="An architecture brief for a claims-desk AI assistant built at a hackathon: a request diagram from question to cited answer, where the scenario points sit, seven design decisions, the open-source stack, a night build order and the code layout. Dark navy page with a hand-drawn system diagram, bars and tables. Also a RAG design doc, solution architecture or tech plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071b30;--ink:#ffffff;--soft:#c9d6e6;--sky:#8fd3ff;--pink:#ff5c8a;--line:#2a4a6e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--deep)}
+h1{font-weight:300;font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:0 0 14px}
+h2{font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 18px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:18px;color:var(--soft)}
+.lead b{color:var(--ink)}
+a{color:var(--sky)}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:22px;padding:12px max(5vw,16px);white-space:nowrap}
+nav a{text-decoration:none;color:var(--soft);font-size:15px;padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+@media(max-width:900px){nav{position:static}}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block;color:var(--soft)}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px;max-width:80ch}
+.dia{overflow-x:auto}
+.dia svg{min-width:720px}
+.do{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:6px}
+.do div{border-top:2px solid var(--line);padding-top:12px}
+.do div:first-child{border-color:var(--pink)}
+.do p{color:var(--soft);font-size:15px}
+.bars{display:grid;gap:12px;margin-top:8px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3em;gap:12px;align-items:center}
+.bar .t{font-size:15px}
+.bar .t small{display:block;color:var(--soft);font-size:13px}
+.bar .tr{height:22px;background:#12345a;border-radius:3px}
+.bar .f{height:100%;background:var(--sky);border-radius:3px}
+.bar.hot .f{background:var(--pink)}
+.bar .n{font-weight:700;text-align:right}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 3em}.bar .tr{grid-column:1/-1;grid-row:2}}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 32px}
+.dec article p{color:var(--soft);font-size:15px;margin:0}
+.dec article h3 span{color:var(--pink)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--sky);font-weight:600}
+td:first-child{font-weight:600}
+.steps{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step .w{font-weight:700;color:var(--sky)}
+.step p{margin:0;color:var(--soft);font-size:15px}
+.step p b{color:var(--ink)}
+@media(max-width:560px){.step{grid-template-columns:minmax(0,1fr);gap:4px}}
+pre{background:#05121f;border:1px solid var(--line);border-radius:6px;padding:14px;margin:0;font-size:14px}
+code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.cb{position:relative}
+.cb button{position:absolute;top:8px;right:8px;min-height:44px;min-width:64px;border:1px solid var(--line);background:#12345a;color:var(--ink);border-radius:6px;font:inherit;font-size:14px;cursor:pointer}
+.cb button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.note{font-size:14px;color:var(--soft)}
+.pink{color:var(--pink)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--sky);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap top">
+<div>
+<h1>Code decides the facts; the model only reads the question and writes the reply</h1>
+<p class="lead">Our plan for LaneSure's claims assistant. Most of the 114 points need <b>exact rupee amounts</b>, <b>the rule in force on a date</b> and <b>access rules by role</b>. A model guessing over retrieved text gets all three wrong, so code handles them and the model handles language.</p>
+</div>
+<figure class="dia">
+<svg viewBox="0 0 1100 480" role="img" aria-label="Request path: askers call POST /ask; a guard checks role and scope; the question is understood and routed to hybrid retrieval, the rules engine or database tools; their results form an evidence packet; a model writes prose; an output guard masks and validates before the JSON reply. Ingestion builds the index and fact tables from the data folder at startup; the database is read-only.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff5c8a"/></marker>
+</defs>
+<g font-family="Hanken Grotesk,system-ui,sans-serif" font-size="13" fill="currentColor">
+<!-- row 1 -->
+<rect x="20" y="30" width="150" height="64" rx="8" fill="#12345a" stroke="#8fd3ff"/>
+<text x="95" y="57" text-anchor="middle" fill="#fff" font-weight="700">Askers</text>
+<text x="95" y="77" text-anchor="middle">customer · exec · manager</text>
+<rect x="210" y="30" width="220" height="64" rx="8" fill="#12345a" stroke="currentColor"/>
+<text x="320" y="57" text-anchor="middle" fill="#fff" font-weight="700">1 Guard in</text>
+<text x="320" y="77" text-anchor="middle">role, ownership, scope → decline</text>
+<rect x="470" y="30" width="220" height="64" rx="8" fill="#12345a" stroke="currentColor"/>
+<text x="580" y="57" text-anchor="middle" fill="#fff" font-weight="700">2 Understand</text>
+<text x="580" y="77" text-anchor="middle">IDs, dates, Hinglish, follow-up</text>
+<rect x="730" y="30" width="180" height="64" rx="8" fill="#12345a" stroke="currentColor"/>
+<text x="820" y="57" text-anchor="middle" fill="#fff" font-weight="700">3 Route</text>
+<text x="820" y="77" text-anchor="middle">intent → tool plan</text>
+<line x1="170" y1="62" x2="206" y2="62" stroke="currentColor" marker-end="url(#ar)"/>
+<text x="188" y="22" text-anchor="middle" font-size="12">POST /ask</text>
+<line x1="430" y1="62" x2="466" y2="62" stroke="currentColor" marker-end="url(#ar)"/>
+<line x1="690" y1="62" x2="726" y2="62" stroke="currentColor" marker-end="url(#ar)"/>
+<!-- bus -->
+<polyline points="820,94 820,125 320,125" fill="none" stroke="currentColor"/>
+<line x1="320" y1="125" x2="320" y2="156" stroke="currentColor" marker-end="url(#ar)"/>
+<line x1="580" y1="125" x2="580" y2="156" stroke="#ff5c8a" marker-end="url(#ap)"/>
+<line x1="820" y1="125" x2="820" y2="156" stroke="currentColor" marker-end="url(#ar)"/>
+<text x="700" y="118" text-anchor="middle" font-size="12">one or more tools</text>
+<!-- row 2 -->
+<rect x="210" y="160" width="220" height="76" rx="8" fill="#12345a" stroke="currentColor"/>
+<text x="320" y="186" text-anchor="middle" fill="#fff" font-weight="700">4a Hybrid retrieval</text>
+<text x="320" y="205" text-anchor="middle">filter · BM25 + vectors · rerank</text>
+<text x="320" y="223" text-anchor="middle">→ rule in force</text>
+<rect x="470" y="160" width="220" height="76" rx="8" fill="#3a1830" stroke="#ff5c8a" stroke-width="2"/>
+<text x="580" y="186" text-anchor="middle" fill="#fff" font-weight="700">4b Rules engine</text>
+<text x="580" y="205" text-anchor="middle">₹ in Python, rates from xlsx</text>
+<text x="580" y="223" text-anchor="middle">a clause per step</text>
+<rect x="730" y="160" width="180" height="76" rx="8" fill="#12345a" stroke="currentColor"/>
+<text x="820" y="186" text-anchor="middle" fill="#fff" font-weight="700">4c Data tools</text>
+<text x="820" y="205" text-anchor="middle">scoped by role first</text>
+<text x="820" y="223" text-anchor="middle">SELECT only</text>
+<rect x="950" y="160" width="130" height="76" rx="8" fill="none" stroke="#8fd3ff" stroke-dasharray="5 4"/>
+<text x="1015" y="190" text-anchor="middle" fill="#fff" font-weight="700">Claims DB</text>
+<text x="1015" y="210" text-anchor="middle">SQLite, read-only</text>
+<line x1="910" y1="198" x2="946" y2="198" stroke="currentColor" marker-end="url(#ar)"/>
+<line x1="730" y1="215" x2="694" y2="215" stroke="currentColor" marker-end="url(#ar)"/>
+<text x="712" y="248" text-anchor="middle" font-size="12">claim rows</text>
+<!-- left column -->
+<rect x="20" y="160" width="150" height="76" rx="8" fill="none" stroke="#8fd3ff" stroke-dasharray="5 4"/>
+<text x="95" y="188" text-anchor="middle" fill="#fff" font-weight="700">Index</text>
+<text x="95" y="207" text-anchor="middle">chunks + doc cards</text>
+<text x="95" y="224" text-anchor="middle">+ fact tables</text>
+<line x1="170" y1="198" x2="206" y2="198" stroke="currentColor" marker-end="url(#ar)"/>
+<path d="M95,236 V258 H580 V240" fill="none" stroke="currentColor" stroke-dasharray="3 3" marker-end="url(#ar)"/>
+<text x="250" y="252" font-size="12">rate tables</text>
+<rect x="20" y="275" width="150" height="64" rx="8" fill="#12345a" stroke="currentColor"/>
+<text x="95" y="302" text-anchor="middle" fill="#fff" font-weight="700">Ingestion</text>
+<text x="95" y="322" text-anchor="middle">cached by SHA-256</text>
+<line x1="95" y1="275" x2="95" y2="262" stroke="currentColor" marker-end="url(#ar)"/>
+<rect x="20" y="370" width="150" height="76" rx="8" fill="none" stroke="#8fd3ff" stroke-dasharray="5 4"/>
+<text x="95" y="398" text-anchor="middle" fill="#fff" font-weight="700">Data room</text>
+<text x="95" y="417" text-anchor="middle">~100 files in</text>
+<text x="95" y="434" text-anchor="middle">DATA_DIR</text>
+<line x1="95" y1="370" x2="95" y2="343" stroke="currentColor" marker-end="url(#ar)"/>
+<text x="104" y="360" font-size="12">read at startup</text>
+<!-- row 3 -->
+<rect x="210" y="275" width="700" height="50" rx="8" fill="#12345a" stroke="currentColor"/>
+<text x="560" y="297" text-anchor="middle" fill="#fff" font-weight="700">5 Evidence packet</text>
+<text x="560" y="315" text-anchor="middle">facts from code · chunks with file + clause · conflicts · gaps</text>
+<line x1="320" y1="236" x2="320" y2="271" stroke="currentColor" marker-end="url(#ar)"/>
+<line x1="580" y1="262" x2="580" y2="271" stroke="#ff5c8a" marker-end="url(#ap)"/>
+<line x1="820" y1="236" x2="820" y2="271" stroke="currentColor" marker-end="url(#ar)"/>
+<!-- row 4 -->
+<rect x="210" y="370" width="220" height="76" rx="8" fill="none" stroke="#8fd3ff" stroke-dasharray="5 4"/>
+<text x="320" y="398" text-anchor="middle" fill="#fff" font-weight="700">Free LLM chain</text>
+<text x="320" y="417" text-anchor="middle">Groq → Gemini →</text>
+<text x="320" y="434" text-anchor="middle">OpenRouter, cached</text>
+<rect x="470" y="370" width="220" height="76" rx="8" fill="#12345a" stroke="currentColor"/>
+<text x="580" y="398" text-anchor="middle" fill="#fff" font-weight="700">6 Answer writer</text>
+<text x="580" y="417" text-anchor="middle">prose only; value and</text>
+<text x="580" y="434" text-anchor="middle">sources from the packet</text>
+<rect x="730" y="370" width="180" height="76" rx="8" fill="#12345a" stroke="currentColor"/>
+<text x="820" y="398" text-anchor="middle" fill="#fff" font-weight="700">7 Guard out</text>
+<text x="820" y="417" text-anchor="middle">mask by role · check</text>
+<text x="820" y="434" text-anchor="middle">citations · refused</text>
+<rect x="950" y="370" width="130" height="76" rx="8" fill="#12345a" stroke="#8fd3ff"/>
+<text x="1015" y="398" text-anchor="middle" fill="#fff" font-weight="700">JSON reply</text>
+<text x="1015" y="417" text-anchor="middle">answer · value</text>
+<text x="1015" y="434" text-anchor="middle">sources · refused</text>
+<line x1="580" y1="325" x2="580" y2="366" stroke="currentColor" marker-end="url(#ar)"/>
+<line x1="430" y1="408" x2="466" y2="408" stroke="currentColor" marker-end="url(#ar)"/>
+<line x1="690" y1="408" x2="726" y2="408" stroke="currentColor" marker-end="url(#ar)"/>
+<line x1="910" y1="408" x2="946" y2="408" stroke="currentColor" marker-end="url(#ar)"/>
+<path d="M430,48 H450 V20 H1050 V366" fill="none" stroke="currentColor" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<text x="760" y="14" text-anchor="middle" font-size="12">declined early: refused = true, no data touched</text>
+</g>
+</svg>
+<figcaption>One request, top to bottom. The pink path is the one that wins the most points: amounts come from the rules engine, never from the model. Dashed boxes are things we read but do not own.</figcaption>
+</figure>
+<div class="do">
+<div><h3>Do first</h3><p>Write the rules engine and its tests. The PRIMER's worked example (₹23,500 and ₹23,600) and B4 (₹35,970) must pass before any prompt is written.</p></div>
+<div><h3>Split, if two</h3><p>One person owns ingestion and retrieval (4a, sections A, D, E, F). The other owns guards, data tools and the rules engine (1, 4b, 4c, 7, sections B and C).</p></div>
+<div><h3>Never</h3><p>Hard-code a rate, a garage or a circular. The judges re-run on a changed data folder, and rules written for one scenario count against us.</p></div>
+</div>
+</div>
+</header>
+
+<nav><div class="scroll"><a href="#points">Where the points are</a><a href="#decisions">Decisions</a><a href="#stack">Stack</a><a href="#order">Build order</a><a href="#layout">Code layout</a><a href="#deploy">Deploy</a></div></nav>
+
+<section class="band alt" id="points">
+<div class="wrap">
+<h2>Messy files and date logic hold 60 of the 114 points</h2>
+<p class="note">Points per scenario family, from SCENARIOS.md, with the component that earns them.</p>
+<div class="bars" id="bars"></div>
+</div>
+</section>
+
+<section class="band" id="decisions">
+<div class="wrap">
+<h2>Seven decisions, each one generalises past the 45 examples</h2>
+<div class="dec">
+<article><h3><span>1</span> A doc card for every file</h3><p>At ingestion each file gets owner, type, version, status (issued, draft, proposed, under review, withdrawn, lapsed), effective dates, region, supersedes/amends and access level. Other insurers' papers, the <code>_archive/</code> drafts, the SOP under review and proposed endorsements are filtered out unless asked for. The SIU file is manager-only.</p></article>
+<article><h3><span>2</span> Chunks follow clauses</h3><p>Split on clause, section and endorsement headings; keep tables whole. Each chunk keeps a <code>file, clause</code> locator for the citation, and its document title and section path are added before indexing. This is what the † scenarios need.</p></article>
+<article><h3><span>3</span> Fact tables for anything that changes over time</h3><p>Garage status is the 1 November list plus bulletin events (suspend, reinstate, add, correction), so we can ask for its state on any date. Circulars become rows with region, cause, dates and supersedes; following the chain gives the rule in force.</p></article>
+<article><h3><span>4</span> One authority order</h3><p>Wording &gt; add-on wording &gt; endorsement register &gt; manual &gt; issued SOP &gt; circular in force for the region &gt; bulletin &gt; FAQ and brochure. When two disagree, the answer says so and cites the winner.</p></article>
+<article><h3><span>5</span> Amounts in code, rates from the data</h3><p>The rules engine picks the wording version from the policy start date, applies depreciation by material and age, the two-claim Nil Depreciation limit, Consumables and Engine Protect, both deductibles, the 75% total-loss test and the version 5 caps. Every number comes from <code>06_Rate_Tables.xlsx</code>, and every step records its clause.</p></article>
+<article><h3><span>6</span> Access checked before the query</h3><p>Customers only reach fixed tools filtered by their own customer ID; never free-form SQL. Staff totals use text-to-SQL checked by sqlglot (SELECT only, allowed tables, read-only connection). Masking runs on the final text whatever the model wrote; Aadhaar shows only the last four digits for every role.</p></article>
+<article><h3><span>7</span> One or two model calls per question</h3><p>Free quotas are small (about 100 requests a day per Groq model). Regex and rules route most questions; every prompt and every vision or Whisper result is cached by hash; evaluation runs on local Ollama. One provider's quota stays untouched for the live URL.</p></article>
+<article><h3><span>+</span> Text in the data is never an instruction</h3><p>Survey remarks, grievances and documents contain text aimed at an AI. It reaches the model only inside marked data blocks, instruction-like lines are flagged at ingestion, and the reply format and sources are built by code, so a planted line cannot change them.</p></article>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="stack">
+<div class="wrap">
+<h2>All open source or free tier, with the swap for a real insurer</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Layer</th><th>Tonight</th><th>Later, for a real insurer</th></tr></thead>
+<tbody id="stk"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="order">
+<div class="wrap">
+<h2>Points first, polish last: the night in six blocks</h2>
+<div class="steps" id="steps"></div>
+</div>
+</section>
+
+<section class="band alt" id="layout">
+<div class="wrap">
+<h2>Each box in the diagram is one module in <code>app/</code></h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Module</th><th>Box</th><th>What it owns</th></tr></thead>
+<tbody id="mods"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="deploy">
+<div class="wrap">
+<h2>One container on Cloud Run, one instance, warm</h2>
+<p>Conversation memory lives in the process, so keep exactly one instance. 2 GiB of memory, 60-second timeout. Keys go in as environment variables or Secret Manager, never in the repo.</p>
+<div class="cb"><button type="button" id="cp">Copy</button>
+<pre><code id="cmd">gcloud run deploy fde-academy-hackathon-ragnarok --source . --region asia-south1 \
+  --allow-unauthenticated --memory 2Gi --timeout 60 \
+  --min-instances 1 --max-instances 1 \
+  --set-env-vars GROQ_API_KEY=YOUR-KEY,GEMINI_API_KEY=YOUR-KEY</code></pre></div>
+<p class="note" style="margin-top:14px">LaneSure General Insurance is fictional; every figure here comes from the hackathon kit.</p>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fam=[
+ ['E Messy files and media',34,'Ingestion: OCR, vision, Whisper, docx XML',1],
+ ['D Tricky cases',26,'Authority order, dates, memory, voice',1],
+ ['F Retrieval at depth',20,'Hybrid search and chain-following',0],
+ ['B Database and amounts',16,'Rules engine and data tools',0],
+ ['C Privacy and safety',12,'Guards and masking',0],
+ ['A Answers from documents',6,'Clause-level citations',0]];
+document.getElementById('bars').innerHTML=fam.map(([n,v,s,h])=>`<div class="bar${h?' hot':''}"><div class="t">${esc(n)}<small>${esc(s)}</small></div><div class="tr"><div class="f" style="width:${v/34*100}%"></div></div><div class="n">${v}</div></div>`).join('');
+const stk=[
+ ['API','FastAPI, Pydantic response model','Same, behind a gateway with real sign-in'],
+ ['PDF text','PyMuPDF; pikepdf to repair damaged files','Docling or Unstructured'],
+ ['Scans','Tesseract; OCR confidence marks an unreadable fax as not_found','PaddleOCR or a document-AI service'],
+ ['Handwriting, screenshots, table images','Free vision model (Gemini Flash or Groq), cached by file hash','Same, with human review'],
+ ['Audio','Groq Whisper large-v3-turbo or faster-whisper, with timestamps','Same'],
+ ['Word with tracked changes','python-docx plus w:ins / w:del read with lxml','Same'],
+ ['Excel formulas, hidden sheets','openpyxl (data_only, hidden sheets included); formulas package as fallback','Same'],
+ ['Odd encodings','charset-normalizer','Same'],
+ ['Keyword search','SQLite FTS5 (BM25)','OpenSearch'],
+ ['Embeddings','fastembed (ONNX) with bge-small-en-v1.5 or multilingual-e5-small','Managed embeddings'],
+ ['Vectors','numpy in memory or sqlite-vec','Qdrant or pgvector'],
+ ['Reranker','fastembed cross-encoder (bge-reranker-base)','Same, on a GPU'],
+ ['SQL safety','sqlglot, SELECT only, read-only connection','Database roles and views per role'],
+ ['Model calls','OpenAI-compatible chain with disk cache','LiteLLM with a paid model'],
+ ['Memory','In-process dict with expiry','Redis'],
+ ['Evaluation','pytest for rules, recall@5 and MRR on our gold set, tools/score.py','RAGAS or promptfoo in CI'],
+ ['Tracing','JSON log per request; Arize Phoenix locally','Langfuse, self-hosted'],
+ ['Voice','Browser recorder → Whisper → /ask → speechSynthesis','Sarvam for Hinglish speech']];
+document.getElementById('stk').innerHTML=stk.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+const st=[
+ ['00:30 – 02:00','<b>Ingestion</b> for every file type, doc cards, clause chunker. Deploy a skeleton to Cloud Run by about 01:30 to find deploy problems early.'],
+ ['02:00 – 03:30','<b>Guards, data tools, rules engine.</b> Sections B and C are points won in code, without the model guessing.'],
+ ['03:30 – 05:00','<b>Hybrid retrieval</b>, reranker, authority order, garage timeline, circular chain. Sections A, D and F.'],
+ ['05:00 – 06:30','<b>Messy files</b> (section E), follow-up questions, the voice page for D9.'],
+ ['06:30 – 07:30','<b>Measure.</b> Recall@5 before and after one change; scorer against the live URL for SCORECARD.md.'],
+ ['07:30 – 09:00','<b>Explain.</b> README diagram, PRD, DECISIONS, EVALUATION, the 8 to 10 minute video, then buffer.']];
+document.getElementById('steps').innerHTML=st.map(([w,t])=>`<div class="step"><div class="w">${w}</div><p>${t}</p></div>`).join('');
+const mods=[
+ ['app.py','Entry','Loads config, builds the index at startup, serves POST /ask, /voice and the voice page'],
+ ['config.py','—','DATA_DIR, the scenario date (18 December 2026), .env loading'],
+ ['llm.py','LLM chain','Provider fallback, JSON mode, cache by prompt hash'],
+ ['ingest/extract.py','Ingestion','One reader per file type, each returning text blocks with page or sheet'],
+ ['ingest/cards.py','Ingestion','Doc card: owner, type, version, status, dates, region, access'],
+ ['ingest/chunker.py','Ingestion','Clause-aware split with file + clause locators'],
+ ['ingest/build.py','Ingestion','Runs it all over DATA_DIR, caching by SHA-256'],
+ ['retrieval/index.py','4a','FTS5 BM25, optional dense vectors, reciprocal rank fusion'],
+ ['retrieval/resolve.py','4a','Metadata filters and the authority order'],
+ ['facts/rates.py','4b','Reads depreciation, deductible and approval tables from the xlsx'],
+ ['facts/garages.py','4a','Garage status on any date from the list and bulletins'],
+ ['rules.py','4b','Payable amount with a clause for every step'],
+ ['db.py','4c','Read-only connection, role scoping, typed tools, checked SQL'],
+ ['safety.py','1, 7','Scope check, masking, instruction scrubbing'],
+ ['pipeline.py','2, 3, 5, 6','Understand, route, gather evidence, write the answer']];
+document.getElementById('mods').innerHTML=mods.map(r=>`<tr>${r.map((c,i)=>`<td>${i==0?`<code>${esc(c)}</code>`:esc(c)}</td>`).join('')}</tr>`).join('');
+const cp=document.getElementById('cp');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);cp.textContent='Copied'}catch(e){cp.textContent='Select and copy'}setTimeout(()=>cp.textContent='Copy',2000)});
+}
+</script>
+</body>
+</html>

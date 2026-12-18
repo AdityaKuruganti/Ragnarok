@@ -1,0 +1,67 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "row",
+   "locator": "row 2",
+   "row": 2,
+   "sheet": null,
+   "status": null,
+   "text": "ticket_id;\"opened\";\"requester\";\"summary\";\"resolution\": IT-26-8812;\"02/12/2026 09:14\";\"lakshmi.fernandes\";\"Laptop won’t connect to VPN – Pune office\";\"Reinstalled the VPN client; works.\""
+  },
+  {
+   "kind": "row",
+   "locator": "row 3",
+   "row": 3,
+   "sheet": null,
+   "status": null,
+   "text": "ticket_id;\"opened\";\"requester\";\"summary\";\"resolution\": IT-26-8820;\"03/12/2026 11:02\";\"claims.desk\";\"Claims system down – outage 11:00–16:00\";\"Vendor fix applied at 16:05. See circular LS/CL/2026/42.\""
+  },
+  {
+   "kind": "row",
+   "locator": "row 4",
+   "row": 4,
+   "sheet": null,
+   "status": null,
+   "text": "ticket_id;\"opened\";\"requester\";\"summary\";\"resolution\": IT-26-8831;\"04/12/2026 15:40\";\"rajesh.menon\";\"SIU summaries – November 2026 PDF is protected"
+  },
+  {
+   "kind": "row",
+   "locator": "row 5",
+   "row": 5,
+   "sheet": null,
+   "status": null,
+   "text": "ticket_id;\"opened\";\"requester\";\"summary\";\"resolution\": IT-26-8835;\"05/12/2026 10:21\";\"zoya.deshpande\";\"Printer on 2nd floor jams on A4 – café side\";\"Replaced the roller.\""
+  },
+  {
+   "kind": "row",
+   "locator": "row 6",
+   "row": 6,
+   "sheet": null,
+   "status": null,
+   "text": "ticket_id;\"opened\";\"requester\";\"summary\";\"resolution\": IT-26-8840;\"08/12/2026 17:55\";\"nikhil.bose\";\"Request: OCR tool for scanned letters\";\"Done – Tesseract installed on desk PCs.\""
+  },
+  {
+   "kind": "row",
+   "locator": "row 7",
+   "row": 7,
+   "sheet": null,
+   "status": null,
+   "text": "ticket_id;\"opened\";\"requester\";\"summary\";\"resolution\": IT-26-8851;\"10/12/2026 12:30\";\"claims.desk\";\"Fax inbox: incoming fax from surveyor desk unreadable\";\"Line noise on the fax line; asked sender to email instead.\""
+  },
+  {
+   "kind": "row",
+   "locator": "row 8",
+   "row": 8,
+   "sheet": null,
+   "status": null,
+   "text": "ticket_id;\"opened\";\"requester\";\"summary\";\"resolution\": IT-26-8860;\"14/12/2026 09:05\";\"lakshmi.bajaj\";\"Résumé upload fails on HR portal\";\"Not a claims system; routed to HR IT.\""
+  }
+ ],
+ "flags": [
+  "not UTF-8, decoded as cp1250"
+ ],
+ "ocr_confidence": null,
+ "read_method": "text",
+ "readable": true
+}

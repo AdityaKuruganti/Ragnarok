@@ -1,0 +1,150 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "row",
+   "locator": "sheet Rates_2026, row 2",
+   "row": 2,
+   "sheet": "Rates_2026",
+   "status": null,
+   "text": "Operation: Painting; Unit: per panel; Base rate (₹): 2400; Tier 1 (₹): 3000.0 (computed from =ROUND(C2*Multipliers!$B$2,0)); Tier 2 (₹): 2400.0 (computed from =ROUND(C2*Multipliers!$B$3,0)); Tier 3 (₹): 2040.0 (computed from =ROUND(C2*Multipliers!$B$4,0))"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Rates_2026, row 3",
+   "row": 3,
+   "sheet": "Rates_2026",
+   "status": null,
+   "text": "Operation: Denting; Unit: per panel; Base rate (₹): 1500; Tier 1 (₹): 1875.0 (computed from =ROUND(C3*Multipliers!$B$2,0)); Tier 2 (₹): 1500.0 (computed from =ROUND(C3*Multipliers!$B$3,0)); Tier 3 (₹): 1275.0 (computed from =ROUND(C3*Multipliers!$B$4,0))"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Rates_2026, row 4",
+   "row": 4,
+   "sheet": "Rates_2026",
+   "status": null,
+   "text": "Operation: Bumper refit; Unit: per bumper; Base rate (₹): 600; Tier 1 (₹): 750.0 (computed from =ROUND(C4*Multipliers!$B$2,0)); Tier 2 (₹): 600.0 (computed from =ROUND(C4*Multipliers!$B$3,0)); Tier 3 (₹): 510.0 (computed from =ROUND(C4*Multipliers!$B$4,0))"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Rates_2026, row 5",
+   "row": 5,
+   "sheet": "Rates_2026",
+   "status": null,
+   "text": "Operation: Windshield fitting; Unit: per glass; Base rate (₹): 1200; Tier 1 (₹): 1500.0 (computed from =ROUND(C5*Multipliers!$B$2,0)); Tier 2 (₹): 1200.0 (computed from =ROUND(C5*Multipliers!$B$3,0)); Tier 3 (₹): 1020.0 (computed from =ROUND(C5*Multipliers!$B$4,0))"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Rates_2026, row 6",
+   "row": 6,
+   "sheet": "Rates_2026",
+   "status": null,
+   "text": "Operation: Wheel alignment; Unit: per vehicle; Base rate (₹): 900; Tier 1 (₹): 1125.0 (computed from =ROUND(C6*Multipliers!$B$2,0)); Tier 2 (₹): 900.0 (computed from =ROUND(C6*Multipliers!$B$3,0)); Tier 3 (₹): 765.0 (computed from =ROUND(C6*Multipliers!$B$4,0))"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Rates_2026, row 7",
+   "row": 7,
+   "sheet": "Rates_2026",
+   "status": null,
+   "text": "Operation: Engine overhaul labour; Unit: per engine; Base rate (₹): 18000; Tier 1 (₹): 22500.0 (computed from =ROUND(C7*Multipliers!$B$2,0)); Tier 2 (₹): 18000.0 (computed from =ROUND(C7*Multipliers!$B$3,0)); Tier 3 (₹): 15300.0 (computed from =ROUND(C7*Multipliers!$B$4,0))"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Rates_2026, row 9",
+   "row": 9,
+   "sheet": "Rates_2026",
+   "status": null,
+   "text": "Operation: Rates apply from 1 April 2026. Tier = garage city tier in the garage master (Motor Claims Manual 12.2)."
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Multipliers, row 2",
+   "row": 2,
+   "sheet": "Multipliers",
+   "status": null,
+   "text": "City tier: Tier 1; Multiplier: 1.25"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Multipliers, row 3",
+   "row": 3,
+   "sheet": "Multipliers",
+   "status": null,
+   "text": "City tier: Tier 2; Multiplier: 1"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Multipliers, row 4",
+   "row": 4,
+   "sheet": "Multipliers",
+   "status": null,
+   "text": "City tier: Tier 3; Multiplier: 0.85"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Rates_2025_superseded, row 2",
+   "row": 2,
+   "sheet": "Rates_2025_superseded",
+   "status": "superseded",
+   "text": "Operation: Painting; Unit: per panel; Base rate (₹): 2112; Tier 1 (₹): 2534; Tier 2 (₹): 2112; Tier 3 (₹): 1900"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Rates_2025_superseded, row 3",
+   "row": 3,
+   "sheet": "Rates_2025_superseded",
+   "status": "superseded",
+   "text": "Operation: Denting; Unit: per panel; Base rate (₹): 1320; Tier 1 (₹): 1584; Tier 2 (₹): 1320; Tier 3 (₹): 1188"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Rates_2025_superseded, row 4",
+   "row": 4,
+   "sheet": "Rates_2025_superseded",
+   "status": "superseded",
+   "text": "Operation: Bumper refit; Unit: per bumper; Base rate (₹): 528; Tier 1 (₹): 633; Tier 2 (₹): 528; Tier 3 (₹): 475"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Rates_2025_superseded, row 5",
+   "row": 5,
+   "sheet": "Rates_2025_superseded",
+   "status": "superseded",
+   "text": "Operation: Windshield fitting; Unit: per glass; Base rate (₹): 1056; Tier 1 (₹): 1267; Tier 2 (₹): 1056; Tier 3 (₹): 950"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Rates_2025_superseded, row 6",
+   "row": 6,
+   "sheet": "Rates_2025_superseded",
+   "status": "superseded",
+   "text": "Operation: Wheel alignment; Unit: per vehicle; Base rate (₹): 792; Tier 1 (₹): 950; Tier 2 (₹): 792; Tier 3 (₹): 712"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Rates_2025_superseded, row 7",
+   "row": 7,
+   "sheet": "Rates_2025_superseded",
+   "status": "superseded",
+   "text": "Operation: Engine overhaul labour; Unit: per engine; Base rate (₹): 15840; Tier 1 (₹): 19008; Tier 2 (₹): 15840; Tier 3 (₹): 14256"
+  },
+  {
+   "kind": "row",
+   "locator": "sheet Rates_2025_superseded, row 8",
+   "row": 8,
+   "sheet": "Rates_2025_superseded",
+   "status": "superseded",
+   "text": "Operation: Superseded on 1 April 2026."
+  }
+ ],
+ "flags": [
+  "formula without cached value",
+  "hidden sheet: Multipliers",
+  "very hidden sheet: Rates_2025_superseded",
+  "superseded sheet kept apart as archived"
+ ],
+ "ocr_confidence": null,
+ "read_method": "text",
+ "readable": true
+}

@@ -1,0 +1,21 @@
+# Keys and local settings never go to GitHub
+.env
+**/.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Local clutter
+*.log
+.DS_Store
+answers.jsonl
+
+# Build artefacts
+.cache/qdrant/
+.cache/qdrant.fingerprint
+.cache/fastembed/
+*.zip
+app/.env

@@ -1,0 +1,17 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "page",
+   "locator": "page 1",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "LaneSure General Insurance Limited\nClaims Department\nCorporate Office, Pune\nCircular LS/CL/2026/40\nDate: 21 November 2026\nTo: Claims staff in Region West-3\nSubject: Heavy rainfall in Region West-3\n1. Heavy rainfall has been reported across Pune, Kolhapur and Satara. Register every intimation as usual. A\nrelief circular, if any, will follow.\nHead of Claims\nLaneSure General Insurance Limited\nFictional document created for the RAGnarök hackathon. LaneSure General Insurance is not a real company."
+  }
+ ],
+ "flags": [],
+ "ocr_confidence": null,
+ "read_method": "text",
+ "readable": true
+}

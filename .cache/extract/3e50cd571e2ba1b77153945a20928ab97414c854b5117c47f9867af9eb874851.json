@@ -1,0 +1,81 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "unit",
+   "locator": "title",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "LaneSure Car Insurance: Frequently Asked Questions"
+  },
+  {
+   "kind": "unit",
+   "locator": "Q1",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "How soon must I report an accident?\nReport your claim within 7 days of the accident through the app, the helpline or email."
+  },
+  {
+   "kind": "unit",
+   "locator": "Q2",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "What happens to my No Claim Bonus if I make a claim?\nYour NCB goes down by one slab at renewal, so 35% becomes 25%."
+  },
+  {
+   "kind": "unit",
+   "locator": "Q3",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Can I get cashless repair at any LaneSure garage?\nYes, cashless repair is available at every LaneSure network garage across India."
+  },
+  {
+   "kind": "unit",
+   "locator": "Q4",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "What does Zero Depreciation mean?\nWith Zero Depreciation you get the full claim amount with no deductions at all."
+  },
+  {
+   "kind": "unit",
+   "locator": "Q5",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Are engine oil and nuts and bolts covered?\nOnly if you have the Consumables add-on."
+  },
+  {
+   "kind": "unit",
+   "locator": "Q6",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Is water damage to the engine covered?\nFlood damage is covered under own damage. Ask your agent about Engine Protect for extra peace of mind."
+  },
+  {
+   "kind": "unit",
+   "locator": "Q7",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "How long does settlement take?\nWe aim to settle within 7 days of receiving all documents."
+  },
+  {
+   "kind": "unit",
+   "locator": "Q8",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Who can call about my claim?\nThe policyholder, or someone the policyholder has authorised in writing."
+  }
+ ],
+ "flags": [],
+ "ocr_confidence": null,
+ "read_method": "text",
+ "readable": true
+}
