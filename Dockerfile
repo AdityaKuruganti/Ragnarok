@@ -5,10 +5,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr &
 WORKDIR /srv
 COPY app/requirements.txt app/requirements.txt
 RUN pip install --no-cache-dir -r app/requirements.txt
-COPY . .
-# Warm-up: download the embedding models and build the corpus and index now, not on the first request.
+# Embedding models get their own layer, before the code is copied, so code changes never re-download them.
 ENV FASTEMBED_CACHE_PATH=/srv/.cache/fastembed
+RUN python -c "from fastembed import TextEmbedding, SparseTextEmbedding; TextEmbedding('BAAI/bge-small-en-v1.5'); SparseTextEmbedding('Qdrant/bm25')"
+COPY . .
+# Warm-up: build the corpus and index now, not on the first request. Needs NO keys and makes NO model calls:
+# every file is read from the committed .cache/extract (and .cache/llm) so the deployed app never spends quota.
 RUN python app/warmup.py
-# Set your keys and LLM_CHAIN as secrets or environment variables on your host, never in this file.
-ENV LLM_CHAIN="https://api.groq.com/openai/v1|openai/gpt-oss-120b|GROQ_API_KEY,https://api.groq.com/openai/v1|openai/gpt-oss-20b|GROQ_API_KEY,https://generativelanguage.googleapis.com/v1beta/openai/|gemini-2.5-flash|GEMINI_API_KEY,https://openrouter.ai/api/v1|google/gemma-3-27b-it:free|OPENROUTER_API_KEY"
+# Set your keys (GEMINI_API_KEY, OPENROUTER_API_KEY) as secrets or environment variables on your host, never in this file.
+ENV LLM_CHAIN="https://generativelanguage.googleapis.com/v1beta/openai/|gemini-3.5-flash-lite|GEMINI_API_KEY,https://generativelanguage.googleapis.com/v1beta/openai/|gemini-3.1-flash-lite|GEMINI_API_KEY,https://openrouter.ai/api/v1|google/gemma-4-31b-it:free|OPENROUTER_API_KEY,https://openrouter.ai/api/v1|google/gemma-4-26b-a4b-it:free|OPENROUTER_API_KEY"
+ENV VISION_CHAIN="https://generativelanguage.googleapis.com/v1beta/openai/|gemini-3.5-flash-lite|GEMINI_API_KEY,https://generativelanguage.googleapis.com/v1beta/openai/|gemini-3.1-flash-lite|GEMINI_API_KEY,https://openrouter.ai/api/v1|google/gemma-4-31b-it:free|OPENROUTER_API_KEY"
+ENV STT_CHAIN="https://generativelanguage.googleapis.com/v1beta/openai/|gemini-3.5-flash-lite|GEMINI_API_KEY"
 CMD ["python", "app/app.py"]

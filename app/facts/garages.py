@@ -9,6 +9,8 @@ own "From <date>" effective date. A bulletin line that corrects an earlier one (
 Timeline model: the baseline workbook shows the state on its own date. Events dated after it are applied forward.
 Events dated on or before it are already reflected in it; asking about an earlier day undoes the ones after that day.
 """
+from __future__ import annotations  # a field named "date" shadows the type; keep annotations lazy on Python 3.12
+
 import glob
 import os
 import re

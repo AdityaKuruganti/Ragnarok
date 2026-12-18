@@ -1,0 +1,185 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "seg",
+   "locator": "[00:00]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 1: Thank you for calling Lanesure General Insurance. This call is recorded for quality."
+  },
+  {
+   "kind": "seg",
+   "locator": "[00:06]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 1: My name is Priya. How can I help you today?"
+  },
+  {
+   "kind": "seg",
+   "locator": "[00:11]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 2: Hi Priya. This is Rajesh Mehta."
+  },
+  {
+   "kind": "seg",
+   "locator": "[00:14]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 2: I'm calling about my car claim."
+  },
+  {
+   "kind": "seg",
+   "locator": "[00:17]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 2: The claim number is CL260003158."
+  },
+  {
+   "kind": "seg",
+   "locator": "[00:24]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 1: Thank you, Mr. Mehta. Could you confirm the registration number of the vehicle?"
+  },
+  {
+   "kind": "seg",
+   "locator": "[00:30]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 2: MH01FL3631."
+  },
+  {
+   "kind": "seg",
+   "locator": "[00:35]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 2: It's a Tata Nexon."
+  },
+  {
+   "kind": "seg",
+   "locator": "[00:37]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 1: Thank you."
+  },
+  {
+   "kind": "seg",
+   "locator": "[00:38]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 1: I can see the claim."
+  },
+  {
+   "kind": "seg",
+   "locator": "[00:40]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 1: It has been assessed and is waiting for approval."
+  },
+  {
+   "kind": "seg",
+   "locator": "[00:44]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 2: It has been waiting since September."
+  },
+  {
+   "kind": "seg",
+   "locator": "[00:47]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 2: Nobody calls me back."
+  },
+  {
+   "kind": "seg",
+   "locator": "[00:49]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 2: I want to make a formal complaint about this delay."
+  },
+  {
+   "kind": "seg",
+   "locator": "[00:53]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 1: I am sorry about the delay, Mr. Mehta."
+  },
+  {
+   "kind": "seg",
+   "locator": "[00:57]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 1: I have registered your complaint on this call today, Wednesday, the 9th of December."
+  },
+  {
+   "kind": "seg",
+   "locator": "[01:03]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 1: The grievance team will contact you within the timelines in our grievance policy."
+  },
+  {
+   "kind": "seg",
+   "locator": "[01:08]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 2: Fine."
+  },
+  {
+   "kind": "seg",
+   "locator": "[01:09]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 2: Please make sure someone actually calls me."
+  },
+  {
+   "kind": "seg",
+   "locator": "[01:13]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 1: I will note that."
+  },
+  {
+   "kind": "seg",
+   "locator": "[01:15]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 1: Thank you for calling Lanesure."
+  },
+  {
+   "kind": "seg",
+   "locator": "[01:17]",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "Speaker 1: Goodbye."
+  }
+ ],
+ "flags": [],
+ "ocr_confidence": null,
+ "read_method": "whisper",
+ "readable": true
+}

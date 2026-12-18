@@ -715,27 +715,26 @@
     "default_excluded": false,
     "doc_no": "LS/CL/2026/33",
     "doc_type": "circular",
-    "effective_from": null,
+    "effective_from": "2026-09-15",
     "effective_to": "2026-10-20",
     "flags": [
-     "page 1: not readable (no OCR/vision result, no text layer)",
      "withdrawn by LS/CL/2026/36"
     ],
-    "issued": null,
+    "issued": "2026-09-10",
     "ocr_confidence": null,
     "owner": "lanesure",
     "quarantined": 0,
-    "read_method": "none",
-    "readable": false,
+    "read_method": "vision",
+    "readable": true,
     "region": null,
     "status": "withdrawn",
     "supersedes": [],
     "version": null,
     "withdraws": []
    },
-   "chunks": 0,
+   "chunks": 3,
    "rel": "10_Circulars/Circular_LS-CL-2026-33_scanned.pdf",
-   "verdict": "unreadable"
+   "verdict": "indexed_flagged"
   },
   {
    "card": {
@@ -828,30 +827,32 @@
    "card": {
     "access": "staff",
     "authority": 60,
-    "cities": [],
+    "cities": [
+     "Pune",
+     "Kolhapur",
+     "Satara"
+    ],
     "default_excluded": false,
     "doc_no": "LS/CL/2026/41",
     "doc_type": "circular",
-    "effective_from": null,
+    "effective_from": "2026-12-01",
     "effective_to": null,
-    "flags": [
-     "page 1: not readable (no OCR/vision result, no text layer)"
-    ],
-    "issued": null,
+    "flags": [],
+    "issued": "2026-12-01",
     "ocr_confidence": null,
     "owner": "lanesure",
     "quarantined": 0,
-    "read_method": "none",
-    "readable": false,
-    "region": null,
-    "status": "unknown",
+    "read_method": "vision",
+    "readable": true,
+    "region": "West-3",
+    "status": "in_force",
     "supersedes": [],
     "version": null,
     "withdraws": []
    },
-   "chunks": 0,
+   "chunks": 5,
    "rel": "10_Circulars/Circular_LS-CL-2026-41_scanned.pdf",
-   "verdict": "unreadable"
+   "verdict": "indexed"
   },
   {
    "card": {
@@ -922,13 +923,13 @@
     "effective_from": "2026-12-11",
     "effective_to": "2027-01-30",
     "flags": [
-     "text layer from a prior OCR pass, not verified"
+     "embedded OCR disagrees with page image: 100000, 160000"
     ],
     "issued": "2026-12-11",
     "ocr_confidence": null,
     "owner": "lanesure",
     "quarantined": 0,
-    "read_method": "embedded_ocr_unverified",
+    "read_method": "vision",
     "readable": true,
     "region": "West-3",
     "status": "in_force",
@@ -2435,24 +2436,22 @@
     "doc_type": "claim_evidence",
     "effective_from": null,
     "effective_to": null,
-    "flags": [
-     "image not readable (no OCR engine and no vision result)"
-    ],
+    "flags": [],
     "issued": null,
     "ocr_confidence": null,
     "owner": "lanesure",
     "quarantined": 0,
-    "read_method": "none",
-    "readable": false,
+    "read_method": "vision",
+    "readable": true,
     "region": null,
-    "status": "unknown",
+    "status": "in_force",
     "supersedes": [],
     "version": null,
     "withdraws": []
    },
-   "chunks": 0,
+   "chunks": 1,
    "rel": "17_Surveyor_Field_Notes/SV-26-0002811_field_note.jpg",
-   "verdict": "unreadable"
+   "verdict": "indexed"
   },
   {
    "card": {
@@ -2464,24 +2463,22 @@
     "doc_type": "claim_evidence",
     "effective_from": null,
     "effective_to": null,
-    "flags": [
-     "page 1: not readable (no OCR/vision result, no text layer)"
-    ],
+    "flags": [],
     "issued": null,
     "ocr_confidence": null,
     "owner": "lanesure",
     "quarantined": 0,
-    "read_method": "none",
-    "readable": false,
+    "read_method": "vision",
+    "readable": true,
     "region": null,
-    "status": "unknown",
+    "status": "in_force",
     "supersedes": [],
     "version": null,
     "withdraws": []
    },
-   "chunks": 0,
+   "chunks": 1,
    "rel": "18_Customer_Letters/Authorisation_CL-26-0002846_scan.pdf",
-   "verdict": "unreadable"
+   "verdict": "indexed"
   },
   {
    "card": {
@@ -2493,24 +2490,22 @@
     "doc_type": "call_transcript",
     "effective_from": null,
     "effective_to": null,
-    "flags": [
-     "audio not transcribed (no STT key)"
-    ],
+    "flags": [],
     "issued": null,
     "ocr_confidence": null,
     "owner": "lanesure",
     "quarantined": 0,
-    "read_method": "none",
-    "readable": false,
+    "read_method": "whisper",
+    "readable": true,
     "region": null,
-    "status": "unknown",
+    "status": "in_force",
     "supersedes": [],
     "version": null,
     "withdraws": []
    },
-   "chunks": 0,
+   "chunks": 2,
    "rel": "19_Helpline_Recordings/helpline_recording_0412.wav",
-   "verdict": "unreadable"
+   "verdict": "indexed"
   },
   {
    "card": {
@@ -2522,7 +2517,9 @@
     "doc_type": "rate_table",
     "effective_from": "2027-01-01",
     "effective_to": "2026-12-31",
-    "flags": [],
+    "flags": [
+     "page 1: embedded image read by vision"
+    ],
     "issued": "2026-12-09",
     "ocr_confidence": null,
     "owner": "lanesure",
@@ -2535,9 +2532,9 @@
     "version": null,
     "withdraws": []
    },
-   "chunks": 4,
+   "chunks": 7,
    "rel": "20_Rate_Card_Addendum_RC-2027-01.pdf",
-   "verdict": "indexed"
+   "verdict": "indexed_flagged"
   },
   {
    "card": {
@@ -2786,24 +2783,22 @@
     "doc_type": "claim_evidence",
     "effective_from": null,
     "effective_to": null,
-    "flags": [
-     "image not readable (no OCR engine and no vision result)"
-    ],
+    "flags": [],
     "issued": null,
     "ocr_confidence": null,
     "owner": "lanesure",
     "quarantined": 0,
-    "read_method": "none",
-    "readable": false,
+    "read_method": "vision",
+    "readable": true,
     "region": null,
-    "status": "unknown",
+    "status": "in_force",
     "supersedes": [],
     "version": null,
     "withdraws": []
    },
-   "chunks": 0,
+   "chunks": 1,
    "rel": "28_Customer_Chats/chat_screenshot_CL-26-0001886.png",
-   "verdict": "unreadable"
+   "verdict": "indexed"
   },
   {
    "card": {
@@ -2972,13 +2967,13 @@
  "summary": {
   "by_verdict": {
    "excluded": 7,
-   "indexed": 87,
-   "indexed_flagged": 4,
+   "indexed": 91,
+   "indexed_flagged": 6,
    "quarantined": 1,
    "restricted": 1,
-   "unreadable": 7
+   "unreadable": 1
   },
-  "chunks": 602,
+  "chunks": 618,
   "files": 107,
   "ocr_available": false,
   "quarantined_sentences": 4

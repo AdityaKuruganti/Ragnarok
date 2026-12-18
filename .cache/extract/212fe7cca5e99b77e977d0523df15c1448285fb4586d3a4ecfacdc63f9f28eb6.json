@@ -7,10 +7,12 @@
    "row": null,
    "sheet": null,
    "status": null,
-   "text": "Rate Card Addendum RC-2027-01\nLaneSure General Insurance Limited · Product Committee · Approved 9 December 2026\n1. The depreciation rates in the table below replace Schedule A of the policy wording for private car\n   policies that start on or after 1 January 2027. They will be printed in the next wording version.\n2. Policies that start before 1 January 2027 keep Schedule A of the wording that governs them.\n3. The table is reproduced as approved by the Committee:\nFictional document created for the RAGnarök hackathon. LaneSure General Insurance is not a real company."
+   "text": "Rate Card Addendum RC-2027-01\nLaneSure General Insurance Limited · Product Committee · Approved 9 December 2026\n1. The depreciation rates in the table below replace Schedule A of the policy wording for private car\n   policies that start on or after 1 January 2027. They will be printed in the next wording version.\n2. Policies that start before 1 January 2027 keep Schedule A of the wording that governs them.\n3. The table is reproduced as approved by the Committee:\nFictional document created for the RAGnarök hackathon. LaneSure General Insurance is not a real company.\n\n[Content of the image on this page, read by vision]\nRate Card Addendum RC-2027-01\n\nLaneSure General Insurance Limited · Product Committee · Approved 9 December 2026\n\n1. The depreciation rates in the table below replace Schedule A of the policy wording for private car\n   policies that start on or after 1 January 2027. They will be printed in the next wording version.\n2. Policies that start before 1 January 2027 keep Schedule A of the wording that governs them.\n3. The table is reproduced as approved by the Committee:\n\nRevised Schedule A: depreciation on parts replaced\nPart group | Rate\nRubber, nylon and plastic parts | 35%\nTyres, tubes and batteries | 50%\nFibreglass components | 25%\nParts made of glass | Nil\nMetal parts, not exceeding 6 months | 0%\nMetal parts, 6 months to 1 year | 5%\nMetal parts, 1 to 2 years | 10%\nMetal parts, 2 to 3 years | 15%\nMetal parts, 3 to 4 years | 25%\nMetal parts, 4 to 5 years | 35%\nMetal parts, 5 to 10 years | 40%\nMetal parts, above 10 years | 50%\n\nFictional document created for the RAGnarök hackathon. LaneSure General Insurance is not a real company."
   }
  ],
- "flags": [],
+ "flags": [
+  "page 1: embedded image read by vision"
+ ],
  "ocr_confidence": null,
  "read_method": "text",
  "readable": true

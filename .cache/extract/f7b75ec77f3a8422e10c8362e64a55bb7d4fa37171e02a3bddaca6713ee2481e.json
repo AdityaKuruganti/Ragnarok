@@ -1,0 +1,17 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "page",
+   "locator": "page 1",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "LaneSure General Insurance Limited\nClaims Department\nCorporate Office, Pune\n\nCircular LS/CL/2026/33\nDate: 10 September 2026\nTo: Surveyors and claims executives\nSubject: Photo assessment limit raised\n\n1. With effect from 15 September 2026 and until further notice, a collision claim may be assessed on photographs when the garage estimate is up to ₹75,000.\n2. Physical surveys continue for flood claims whatever the estimate.\n\nHead of Claims\nLaneSure General Insurance Limited\n\nFictional document created for the RAGNARÖK hackathon. LaneSure General Insurance is not a real company."
+  }
+ ],
+ "flags": [],
+ "ocr_confidence": null,
+ "read_method": "vision",
+ "readable": true
+}

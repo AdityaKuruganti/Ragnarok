@@ -5,4 +5,13 @@ venv
 .venv
 screenshots
 hackathon
+docs
+*.zip
+RAGnarok_Participant_Pack.pdf
+answers.jsonl
 .cache/qdrant
+.cache/qdrant.fingerprint
+.cache/fastembed
+.cache/render
+# .cache/extract is deliberately included: the committed scan, image and audio reads.
+.cache/llm

@@ -6,6 +6,8 @@ be supplied with set_text(rel, text), or comes from the ingestion cache (CACHE_D
 with "text", or {"blocks": [...]}). A record built from a scanned file's own text layer has verified=False.
 Without any text the record is kept with readable=False.
 """
+from __future__ import annotations  # the field named "date" shadows the type; Python 3.12 evaluates annotations eagerly
+
 import glob
 import hashlib
 import json

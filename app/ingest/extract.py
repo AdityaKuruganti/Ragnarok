@@ -79,12 +79,12 @@ def _vision_text(path, file_hash):
     return out.strip()
 
 
-def _read_scanned_page(page, sha, n, flags):
+def _read_scanned_page(page, sha, n, flags, vision_only=False):
     """OCR a page with no text layer; fall back to a vision model. Returns (text, method, confidence)."""
     from PIL import Image
     pix = page.get_pixmap(dpi=300)
     img = Image.open(io.BytesIO(pix.tobytes("png")))
-    text, conf = _ocr(img)
+    text, conf = (None, None) if vision_only else _ocr(img)
     if text and conf is not None and conf >= OCR_MIN_CONF and len(text) > 20:
         return text, "ocr", conf
     tmp = os.path.join(tempfile.gettempdir(), f"ragnarok_{sha[:12]}_p{n}.png")
@@ -165,6 +165,12 @@ def read_pdf(path, sha):
             text, method = _fix_glyph_offset(embedded), "text"
             if text != embedded and "font encoding decoded (glyph offset)" not in flags:
                 flags.append("font encoding decoded (glyph offset)")
+            if _image_share(page) > 0.15:
+                # a table or figure embedded as an image is invisible to the text layer: read the rendered page too
+                img_text, _m, _c = _read_scanned_page(page, sha, n, [], vision_only=True)
+                if img_text:
+                    text = text + "\n\n[Content of the image on this page, read by vision]\n" + img_text
+                    flags.append(f"page {n}: embedded image read by vision")
         if text:
             methods.add(method)
             blocks.append(_block(text, f"page {n}", "page"))
@@ -182,6 +188,14 @@ def _fix_glyph_offset(text):
     fixed = "".join(c if c in "\n\r" else (chr(ord(c) + 29) if ord(c) < 100 else c) for c in raw)
     words = lambda t: len(re.findall(r"\b(the|of|and|audit|garage|report|to|in)\b", t, re.I))
     return fixed if words(fixed) > words(text) else text
+
+
+def _image_share(page):
+    try:
+        area = page.rect.width * page.rect.height
+        return sum(r.get_area() for i in page.get_images() for r in page.get_image_rects(i[0])) / area if area else 0
+    except Exception:
+        return 0
 
 
 def _is_full_page_image(page):

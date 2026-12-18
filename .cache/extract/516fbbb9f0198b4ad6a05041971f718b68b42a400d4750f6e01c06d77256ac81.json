@@ -1,0 +1,17 @@
+{
+ "access": null,
+ "blocks": [
+  {
+   "kind": "page",
+   "locator": "page 1",
+   "row": null,
+   "sheet": null,
+   "status": null,
+   "text": "LaneSure General Insurance Limited\n\nCircular LS/CL/2026/41\nDate: 1 December 2026\nTo: All claims executives, surveyors and claims managers\n\nSubject: Relief for heavy-rainfall losses in Region West-3\n\n1. This circular applies to own-damage losses caused by heavy rainfall between 20 November 2026 and 30 November 2026 in Pune, Kolhapur and Satara.\n\n2. For these losses, a claim intimated within 30 days of the loss is treated as intimated on time, whatever the wording's intimation clause says.\n\n3. Where the assessed payable amount is up to ₹50,000, the claim may be settled on photographs without a physical survey.\n\n4. All other terms of the policy wording, including exception E4 on water damage to the engine, continue to apply.\n\nHead of Claims\n\nLaneSure General Insurance Limited\n\nFictional document created for the RAGnarök hackathon. LaneSure General Insurance is not a real company.\n\nCLAIMS DEPT"
+  }
+ ],
+ "flags": [],
+ "ocr_confidence": null,
+ "read_method": "vision",
+ "readable": true
+}

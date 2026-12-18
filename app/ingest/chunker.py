@@ -109,7 +109,8 @@ def _pdf_pieces(blocks):
     """Structure-aware split of page blocks into pieces."""
     lines = []   # (text, page)
     for b in blocks:
-        page = int(re.search(r"\d+", b["locator"] or "1").group()) if b["locator"] else 1
+        m = re.search(r"\d+", b["locator"] or "")
+        page = int(m.group()) if m else 1
         pl = [l.strip() for l in b["text"].splitlines()]
         for l in _strip_footer(pl):
             lines.append((l, page))

@@ -19,3 +19,6 @@ answers.jsonl
 .cache/fastembed/
 *.zip
 app/.env
+
+# Model answer cache: local only (saves quota while developing). Scan/image/audio reads live in .cache/extract.
+.cache/llm/

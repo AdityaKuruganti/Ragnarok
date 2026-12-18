@@ -803,12 +803,22 @@ def governing_version(st, u):
         return None
 
 
+_ABBREV = (("rc book", "registration certificate"), ("rc", "registration certificate"),
+           ("dl", "driving licence"), ("fir", "police report"))
+
+
+def _expand_abbrev(q):
+    """Desk shorthand the documents spell out: add the long form so lexical and dense search both find it."""
+    extra = [long for short, long in _ABBREV if re.search(rf"\b{short}\b", q, re.I) and long not in q.lower()]
+    return q + " " + " ".join(dict.fromkeys(extra)) if extra else q
+
+
 def a_doc(st, u):
     from retrieval import resolve
-    q = st.q
+    q = _expand_abbrev(st.q)
     if u.claim:
         q = f"{q} {u.claim}"
-    hits = _search(q, st.role, k=6)
+    hits = _search(q, st.role, k=10)
     ver = governing_version(st, u)
     if ver:
         try:
@@ -831,7 +841,10 @@ def a_doc(st, u):
     blob = " ".join(h["text"].lower() for h in hits[:5])
     if quals and not any(qq in blob for qq in quals):
         return not_in_data(st, _search_excluded(q))
-    ranked = resolve.rank(hits)[:6]
+    ranked = resolve.rank(hits)[:10]
+    if u.claim:  # a document that names the claim in the question is the specific evidence: never let it be crowded out
+        named = [h for h in hits if u.claim in h["text"]]
+        ranked = named[:2] + [h for h in ranked if h not in named[:2]][:10 - len(named[:2])]
     notes = []
     try:
         notes = [c["note"] for c in resolve.conflicts(ranked)]

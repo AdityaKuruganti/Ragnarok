@@ -16,7 +16,7 @@ from config import CACHE_DIR, DOCS_DIR
 from . import cards as cards_mod
 from . import chunker, extract
 
-CODE_VERSION = "ingest-1"
+CODE_VERSION = "ingest-2"
 REPORT_PATH = os.path.join(CACHE_DIR, "ingest_report.json")
 CORPUS_PATH = os.path.join(CACHE_DIR, "corpus.json")
 QUARANTINE_RATIO = 0.30   # a file this much instruction is quarantined whole
@@ -123,7 +123,10 @@ def build_corpus(docs_dir=DOCS_DIR, verbose=True):
         n = 0
         if verdict not in ("quarantined", "unreadable", "restricted"):
             title = derive_title(rel, card, f["blocks"])
+            file_claim = re.search(r"CL-\d\d-\d{7}", rel)  # a scan or screenshot named for its claim: say so in the text
             for p in chunker.chunk_blocks(f["blocks"], rel):
+                if file_claim and file_claim.group() not in p["text"]:
+                    p = dict(p, text=f"Claim {file_claim.group()}. {p['text']}")
                 c = _card_copy(card, p["status"], p["eff"])
                 cid = hashlib.sha1((rel + p["locator"] + p["text"]).encode("utf-8")).hexdigest()
                 chunks.append({"id": cid, "file": os.path.basename(rel), "rel": rel, "locator": p["locator"],
