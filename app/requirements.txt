@@ -17,3 +17,7 @@ qdrant-client
 fastembed
 pytesseract
 pillow
+langchain-core
+langchain-openai
+langgraph
+pyjwt

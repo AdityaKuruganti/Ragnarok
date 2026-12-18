@@ -22,3 +22,7 @@ app/.env
 
 # Model answer cache: local only (saves quota while developing). Scan/image/audio reads live in .cache/extract.
 .cache/llm/
+
+# Auth store (hashed credentials)
+.cache/auth.sqlite
+.cache/lc_cache.sqlite

@@ -15,3 +15,5 @@ answers.jsonl
 .cache/render
 # .cache/extract is deliberately included: the committed scan, image and audio reads.
 .cache/llm
+.cache/auth.sqlite
+.cache/lc_cache.sqlite

@@ -4,7 +4,7 @@ FROM python:3.12-slim
 RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr && rm -rf /var/lib/apt/lists/*
 WORKDIR /srv
 COPY app/requirements.txt app/requirements.txt
-RUN pip install --no-cache-dir -r app/requirements.txt
+RUN pip install --no-cache-dir --retries 10 --timeout 120 -r app/requirements.txt
 # Embedding models get their own layer, before the code is copied, so code changes never re-download them.
 ENV FASTEMBED_CACHE_PATH=/srv/.cache/fastembed
 RUN python -c "from fastembed import TextEmbedding, SparseTextEmbedding; TextEmbedding('BAAI/bge-small-en-v1.5'); SparseTextEmbedding('Qdrant/bm25')"

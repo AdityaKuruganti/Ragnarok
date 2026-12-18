@@ -1,0 +1,43 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	guard_in(guard_in)
+	understand(understand)
+	route(route)
+	access(access)
+	claim_facts(claim_facts)
+	facts(facts)
+	aggregate(aggregate)
+	retrieve(retrieve)
+	follow_references(follow_references)
+	write_answer(write_answer)
+	guard_out(guard_out)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> guard_in;
+	access -.-> aggregate;
+	access -.-> claim_facts;
+	access -.-> facts;
+	access -.-> guard_out;
+	access -.-> retrieve;
+	aggregate --> guard_out;
+	claim_facts -.-> guard_out;
+	claim_facts -.-> retrieve;
+	facts -.-> guard_out;
+	facts -.-> retrieve;
+	follow_references --> write_answer;
+	guard_in -.-> guard_out;
+	guard_in -.-> understand;
+	retrieve -.-> follow_references;
+	retrieve -.-> guard_out;
+	route --> access;
+	understand -.-> guard_out;
+	understand -.-> route;
+	write_answer --> guard_out;
+	guard_out --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

@@ -7,8 +7,8 @@ main{max-width:820px;margin:0 auto;padding:24px}
 h1{font-size:22px;margin:0 0 4px}.sub{color:#5b6775;margin-bottom:18px}
 .card{background:#fff;border:1px solid #dde3ea;border-radius:10px;padding:16px;margin-bottom:16px}
 label{font-size:13px;color:#5b6775;display:block;margin-bottom:4px}
-select,textarea,button{font:inherit}
-select,textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #c5ced8;border-radius:6px}
+select,textarea,input,button{font:inherit}
+select,textarea,input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #c5ced8;border-radius:6px}
 textarea{min-height:70px}
 .row{display:flex;gap:12px;flex-wrap:wrap}.row>div{flex:1;min-width:200px}
 button{padding:9px 16px;border:0;border-radius:6px;background:#1f5fbf;color:#fff;cursor:pointer;margin-right:8px;margin-top:10px}
@@ -18,14 +18,23 @@ button.sec{background:#e6ebf1;color:#1b2430}button.rec{background:#c0392b}
 ul{margin:6px 0 0;padding-left:20px}small{color:#5b6775}
 </style></head><body><main>
 <h1>LaneSure claims desk</h1><div class="sub">Ask by typing or speaking. Answers are read aloud and show their sources.</div>
-<div class="card">
+<div class="card" id="login" hidden>
+ <b>Sign in</b>
+ <div class="row" style="margin-top:8px">
+  <div><label for="lu">User id</label><input id="lu" placeholder="ST-003 or CU-10001" autocomplete="username"></div>
+  <div><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password"></div>
+ </div>
+ <button id="signin">Sign in</button> <small id="lerr" style="color:#b3261e"></small>
+</div>
+<div class="card" id="whoami" hidden>Signed in as <b id="wname"></b> (<span id="wrole"></span>) <button id="signout" class="sec" style="margin-top:0">Sign out</button></div>
+<div class="card" id="main">
  <div class="row">
-  <div><label for="who">Signed in as</label><select id="who"></select></div>
+  <div id="whobox"><label for="who">Signed in as</label><select id="who"></select></div>
   <div><label for="cid">Conversation id (same id = follow-up)</label><select id="cid"><option value="">new each time</option></select></div>
  </div>
  <label for="q" style="margin-top:12px">Question</label>
  <textarea id="q" placeholder="e.g. What is the status of my claim CL-26-0001184?"></textarea>
- <button id="send">Ask</button><button id="mic" class="sec">🎤 Speak</button><button id="stop" class="sec">Stop speaking</button>
+ <button id="send">Ask</button><button id="mic" class="sec" hidden>🎤 Speak</button><button id="stop" class="sec">Stop speaking</button>
  <small id="hint"></small>
 </div>
 <div class="card" id="out" hidden>
@@ -36,28 +45,47 @@ ul{margin:6px 0 0;padding-left:20px}small{color:#5b6775}
 </div>
 <script>
 const $=id=>document.getElementById(id);
-let users=[],rec=null,chunks=[],convo="c-"+Math.random().toString(36).slice(2,8);
-fetch('/users').then(r=>r.json()).then(d=>{users=[...d.staff,...d.customers];
- $('who').innerHTML=users.map((u,i)=>`<option value="${i}">${u.id} (${u.role.replace('_',' ')})</option>`).join('');});
+let users=[],rec=null,chunks=[],convo="c-"+Math.random().toString(36).slice(2,8),me=null,health={};
+const tok=()=>sessionStorage.getItem('token');
+const hdr=(h={})=>{const t=tok();if(t)h['Authorization']='Bearer '+t;return h};
+function setMe(u){me=u;$('whoami').hidden=!u;$('whobox').hidden=!!u;
+ if(u){$('wname').textContent=u.name+' ['+u.id+']';$('wrole').textContent=u.role.replace('_',' ');}
+ $('login').hidden=!!u||(health.auth_mode!=='enforced'&&!$('login').dataset.open);
+ $('main').hidden=!u&&health.auth_mode==='enforced';}
+async function init(){
+ health=await fetch('/health').then(r=>r.json()).catch(()=>({}));
+ $('mic').hidden=!health.voice_enabled;
+ if(health.auth_mode!=='enforced'){$('login').dataset.open='1';}
+ if(tok()){const r=await fetch('/auth/me',{headers:hdr()});if(r.ok){setMe(await r.json());}else{sessionStorage.removeItem('token');setMe(null);}}else setMe(null);
+ const d=await fetch('/users',{headers:hdr()}).then(r=>r.ok?r.json():{staff:[],customers:[]});users=[...d.staff,...d.customers];
+ $('who').innerHTML=users.map((u,i)=>`<option value="${i}">${u.id} (${u.role.replace('_',' ')})</option>`).join('');}
+$('signin').onclick=async()=>{$('lerr').textContent='';
+ const r=await fetch('/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:$('lu').value,password:$('lp').value})});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok){$('lerr').textContent=d.detail||'Sign-in failed';return}
+ sessionStorage.setItem('token',d.access_token);$('lp').value='';setMe(d.user);};
+$('signout').onclick=async()=>{await fetch('/auth/logout',{method:'POST',headers:hdr()});sessionStorage.removeItem('token');setMe(null);$('out').hidden=true;};
 $('cid').innerHTML=`<option value="${convo}">${convo} (follow-ups)</option><option value="">new each time</option>`;
 function cur(){const u=users[$('who').value||0]||{id:'ST-003',role:'claims_executive'};return u}
-function show(d){$('out').hidden=false;$('tr').textContent=d.transcript||$('q').value;$('ans').textContent=d.answer;
+function show(d){$('out').hidden=false;$('tr').textContent=d.transcript||$('q').value;$('ans').textContent=d.answer||d.detail||'';
  $('val').textContent=d.value===null||d.value===undefined?'':'Value: '+d.value;$('val').hidden=!$('val').textContent;
  $('ref').hidden=!d.refused;$('src').innerHTML=(d.sources||[]).map(s=>`<li>${s.replace(/</g,'&lt;')}</li>`).join('')||'<li>none</li>';
- if('speechSynthesis' in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(d.answer));}}
-async function ask(){const u=cur();$('hint').textContent='Thinking…';
- try{const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('q').value,user:u,conversation_id:$('cid').value||null})});
- show(await r.json());}catch(e){show({answer:'The service did not respond.',sources:[]});}$('hint').textContent='';}
+ if('speechSynthesis' in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(d.answer||''));}}
+async function ask(){const u=me||cur();$('hint').textContent='Thinking…';
+ try{const r=await fetch('/ask',{method:'POST',headers:hdr({'Content-Type':'application/json'}),body:JSON.stringify({question:$('q').value,user:{id:u.id,role:u.role},conversation_id:$('cid').value||null})});
+ const d=await r.json();
+ if(r.status===401){sessionStorage.removeItem('token');setMe(null);show({answer:'Please sign in again.',sources:[]});}else show(d);}catch(e){show({answer:'The service did not respond.',sources:[]});}$('hint').textContent='';}
 $('send').onclick=ask;$('stop').onclick=()=>speechSynthesis.cancel();
 $('mic').onclick=async()=>{
  if(rec){rec.stop();return}
  try{const s=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(s);
   rec.ondataavailable=e=>chunks.push(e.data);
   rec.onstop=async()=>{s.getTracks().forEach(t=>t.stop());rec=null;$('mic').textContent='🎤 Speak';$('mic').classList.remove('rec');$('hint').textContent='Transcribing…';
-   const fd=new FormData();fd.append('audio',new Blob(chunks,{type:'audio/webm'}),'q.webm');const u=cur();
+   const fd=new FormData();fd.append('audio',new Blob(chunks,{type:'audio/webm'}),'q.webm');const u=me||cur();
    fd.append('user_id',u.id);fd.append('role',u.role);if($('cid').value)fd.append('conversation_id',$('cid').value);
-   try{const d=await (await fetch('/voice',{method:'POST',body:fd})).json();if(d.transcript)$('q').value=d.transcript;show(d);}catch(e){show({answer:'Voice request failed.',sources:[]});}
+   try{const d=await (await fetch('/voice',{method:'POST',headers:hdr(),body:fd})).json();if(d.transcript)$('q').value=d.transcript;show(d);}catch(e){show({answer:'Voice request failed.',sources:[]});}
    $('hint').textContent='';};
   rec.start();$('mic').textContent='■ Stop';$('mic').classList.add('rec');$('hint').textContent='Listening… click again to stop.';
  }catch(e){$('hint').textContent='Microphone not available: '+e.message;}};
+init();
 </script></main></body></html>
