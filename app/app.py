@@ -35,6 +35,7 @@ WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
 async def lifespan(_app):
     t = time.time()
     pipeline.ensure_ready()
+    logging.getLogger("app").warning("stt providers: %s", llm.stt_providers() or "none")
     logging.getLogger("app").warning("startup complete in %.1fs", time.time() - t)
     yield
 
@@ -107,7 +108,7 @@ def ask(req: Ask, authorization: str | None = Header(None)):
 def health():
     return {"status": "ok", "retrieval_backend": pipeline.backend(), "llm_configured": bool(llm._chain("LLM_CHAIN")
             and any(os.environ.get(k) for _, _, k in llm._chain("LLM_CHAIN"))), "scenario_date": config.TODAY.isoformat(),
-            "auth_mode": auth.mode(), "login_available": auth.login_available(), "voice_enabled": voice_enabled()}
+            "auth_mode": auth.mode(), "login_available": auth.login_available(), "voice_enabled": voice_enabled(), "stt_providers": llm.stt_providers()}
 
 
 @app.get("/ingest/report")
@@ -149,15 +150,26 @@ def _wav_seconds(data: bytes) -> float | None:
         return None
 
 
+class _Transcript(str):
+    provider = None
+
+
+STT_BUDGET_S = 18.5  # inside the 20 s wait_for below
+
+
 def _transcribe_sync(data: bytes, suffix: str):
-    import hashlib
-    h = hashlib.sha256(data).hexdigest()
+    """Live voice STT: not cached (audio is per-user). Returns the transcript (a str carrying .provider) or None."""
     path = None
     try:
         with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as f:
             f.write(data)
             path = f.name
-        return llm.transcribe(path, h)
+        text, provider = llm.transcribe_live(path, STT_BUDGET_S)
+        if not text:
+            return None
+        out = _Transcript(text)
+        out.provider = provider
+        return out
     except Exception:
         return None
     finally:
@@ -190,6 +202,7 @@ async def voice(audio: UploadFile = File(...), user_id: str = Form(""), role: st
     if not transcript:
         return {"transcript": "", "answer": "I couldn't transcribe that audio (no speech-to-text service is configured or it was unclear). "
                                            "Please type your question.", **empty}
+    provider = getattr(transcript, "provider", None)
     text = " ".join(line.split("] ", 1)[-1] for line in transcript.splitlines())
     remaining = deadline - time.monotonic()
     try:
@@ -197,8 +210,8 @@ async def voice(audio: UploadFile = File(...), user_id: str = Form(""), role: st
             raise asyncio.TimeoutError
         out = await asyncio.wait_for(asyncio.to_thread(pipeline.answer, text, user, conversation_id), timeout=remaining)
     except asyncio.TimeoutError:
-        return {"transcript": text, "answer": TOO_SLOW, **empty}
-    return {"transcript": text, **out}
+        return {"transcript": text, "stt_provider": provider, "answer": TOO_SLOW, **empty}
+    return {"transcript": text, "stt_provider": provider, **out}
 
 
 @app.get("/")

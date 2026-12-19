@@ -16,7 +16,7 @@ from langchain_core.caches import BaseCache
 from langchain_core.globals import set_llm_cache
 from langchain_core.load import dumps, loads
 from langchain_core.output_parsers import JsonOutputParser, StrOutputParser
-from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_openai import ChatOpenAI
 
 from config import CACHE_DIR
@@ -112,21 +112,29 @@ def chat_model():
     return ms[0].with_fallbacks(ms[1:]) if len(ms) > 1 else ms[0]
 
 
-def text_chain(system, human):
+def _template(system, human, history):
+    parts = [("system", system)]
+    if history:  # prior chat turns: pass them as inputs["history"] (a list of HumanMessage/AIMessage)
+        parts.append(MessagesPlaceholder("history", optional=True))
+    parts.append(("human", human))
+    return ChatPromptTemplate.from_messages(parts)
+
+
+def text_chain(system, human, history=False):
     """prompt | model | StrOutputParser. `system`/`human` are templates with {variables} (escape literal braces)."""
     m = chat_model()
     if m is None:
         return None
-    return ChatPromptTemplate.from_messages([("system", system), ("human", human)]) | m | StrOutputParser()
+    return _template(system, human, history) | m | StrOutputParser()
 
 
-def json_chain(system, human, schema=None):
+def json_chain(system, human, schema=None, history=False):
     """prompt | model | JSON parser. With a Pydantic `schema`, models that support it use with_structured_output
     (json_mode); the lenient JsonOutputParser fallback copes with providers that wrap JSON in prose or fences."""
     ms = models()
     if not ms or os.environ.get("LLM_DISABLE"):
         return None
-    prompt = ChatPromptTemplate.from_messages([("system", system + "\nReply with one JSON object only."), ("human", human)])
+    prompt = _template(system + "\nReply with one JSON object only.", human, history)
     parser = JsonOutputParser(pydantic_object=schema) if schema else JsonOutputParser()
     chains = []
     for m in ms:

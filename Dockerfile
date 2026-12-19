@@ -15,5 +15,7 @@ RUN python app/warmup.py
 # Set your keys (GEMINI_API_KEY, OPENROUTER_API_KEY) as secrets or environment variables on your host, never in this file.
 ENV LLM_CHAIN="https://generativelanguage.googleapis.com/v1beta/openai/|gemini-3.5-flash-lite|GEMINI_API_KEY,https://generativelanguage.googleapis.com/v1beta/openai/|gemini-3.1-flash-lite|GEMINI_API_KEY,https://openrouter.ai/api/v1|google/gemma-4-31b-it:free|OPENROUTER_API_KEY,https://openrouter.ai/api/v1|google/gemma-4-26b-a4b-it:free|OPENROUTER_API_KEY"
 ENV VISION_CHAIN="https://generativelanguage.googleapis.com/v1beta/openai/|gemini-3.5-flash-lite|GEMINI_API_KEY,https://generativelanguage.googleapis.com/v1beta/openai/|gemini-3.1-flash-lite|GEMINI_API_KEY,https://openrouter.ai/api/v1|google/gemma-4-31b-it:free|OPENROUTER_API_KEY"
+ENV STT_PROVIDER="sarvam,gemini"
+ENV SARVAM_STT_MODEL="saaras:v4"
 ENV STT_CHAIN="https://generativelanguage.googleapis.com/v1beta/openai/|gemini-3.5-flash-lite|GEMINI_API_KEY"
 CMD ["python", "app/app.py"]

@@ -116,6 +116,17 @@ button,select,textarea,input{font:inherit;color:inherit}
 @keyframes pulse{50%{opacity:.25}}
 .voice-off{margin-top:10px;color:var(--muted);font:13px/1.4 var(--mono)}
 
+/* read-aloud switch, level meter, per-answer button */
+.switch{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 6px;cursor:pointer;font-size:15px}
+.switch input{position:absolute;left:0;top:0;width:44px;height:44px;margin:0;opacity:0;cursor:pointer}
+.switch .track{position:relative;flex:none;width:40px;height:22px;border-radius:11px;background:var(--rule);transition:background-color .15s ease-out}
+.switch .track::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 1px var(--muted);transition:transform .15s ease-out}
+.switch input:checked + .track{background:var(--green)}
+.switch input:checked + .track::after{transform:translateX(18px);box-shadow:none}
+.switch input:focus-visible + .track{outline:2px solid var(--focus);outline-offset:3px}
+.level{flex:none;width:90px;height:8px;margin-top:5px;border-radius:4px;background:var(--rule);overflow:hidden}
+.level i{display:block;height:100%;width:0;background:var(--green);transition:width .08s linear}
+.readBtn{margin-left:auto}
 /* empty state */
 .empty{margin-top:24px;border:1px dashed var(--rule);border-radius:10px;padding:16px 20px}
 .suggest{list-style:none;margin:8px 0 0;padding:0}
@@ -211,10 +222,11 @@ button,select,textarea,input{font:inherit;color:inherit}
         <span>Speak</span>
       </button>
       <button class="btn btn-ghost" id="stopRead" type="button" disabled>Stop reading aloud</button>
+      <label class="switch" id="readAloudWrap" for="readAloudToggle"><input type="checkbox" id="readAloudToggle" role="switch"><span class="track" aria-hidden="true"></span><span>Read answers aloud</span></label>
       <span class="spacer"></span>
       <span class="convo">conversation <span id="convoId"></span> · follow-ups on<br><button class="link" type="button" id="newConvo">New conversation</button></span>
     </div>
-    <div class="heard" id="heard" hidden aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="heardText"></span></div>
+    <div class="heard" id="heard" hidden aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="heardText"></span><span class="level" id="level" aria-hidden="true" hidden><i id="levelFill"></i></span></div>
     <div class="voice-off" id="voiceOff" hidden>Voice is off on this server. Set VOICE_ENABLED=1 and an STT key in app/.env to speak questions.</div>
   </form>
 
@@ -390,7 +402,7 @@ function submitText() {
 
 /* One question -> one answer document, newest first. */
 async function run(job) {
-  $('empty').hidden = true; setBusy(true);
+  $('empty').hidden = true; setBusy(true); stopReading();
   const doc = el(`<article class="answer" aria-busy="true"></article>`);
   $('feed').prepend(doc);
   renderLoading(doc, job);
@@ -398,8 +410,9 @@ async function run(job) {
     const out = job.via === 'voice' ? await callVoice(job.blob) : await callAsk(job.question);
     if (job.via === 'voice') job.question = out.transcript || '';
     if (job.via === 'text') $('q').value = '';
+    job.read = !!(TTS && out.answer && (job.via === 'voice' || $('readAloudToggle').checked));
     renderAnswer(doc, job, out);
-    if (job.via === 'voice' && out.answer) speak(out.answer);
+    if (job.read) speak(out.answer);
   } catch (e) {
     if (e && e.status === 401) { sessionStorage.removeItem(TOKEN); doc.remove(); showSignin('Your session ended. Sign in again.'); return; }
     renderError(doc, job, e);
@@ -437,7 +450,7 @@ function renderLoading(doc, job) {
 
 function renderAnswer(doc, job, out) {
   const sources = Array.isArray(out.sources) ? out.sources : [];
-  const v = out.value, notFound = v === 'not_found', read = job.via === 'voice';
+  const v = out.value, notFound = v === 'not_found', read = !!job.read;
   let head, notes = '';
   if (out.refused) {
     head = `<span class="stamp">DECLINED</span><span class="label">${esc(roleName(me.role))} ${esc(me.id)}</span>`;
@@ -454,7 +467,9 @@ function renderAnswer(doc, job, out) {
   const receipt = (lines || showTotal) ? `<hr class="tear"><div class="receipt"><span class="label">Receipt</span>
       ${lines ? `<ol>${lines}</ol>` : ''}
       ${showTotal ? `<div class="total"><span class="label">Value</span><span class="amt">${esc(formatValue(v, out.answer))}</span></div>` : ''}</div>` : '';
-  doc.innerHTML = qLine(job) + `<div class="head">${head}</div><p class="text">${markIds(out.answer || '')}</p>` + notes + receipt;
+  const readBtn = TTS && out.answer ? '<button class="btn btn-ghost btn-sm readBtn" type="button">Read aloud</button>' : '';
+  doc.innerHTML = qLine(job) + `<div class="head">${head}${readBtn}</div><p class="text">${markIds(out.answer || '')}</p>` + notes + receipt;
+  const rb = doc.querySelector('.readBtn'); if (rb) rb.onclick = () => speak(out.answer);
 }
 const verified = n => n ? `<span class="verified">✓ ${n} source${n === 1 ? '' : 's'} checked</span>` : '';
 
@@ -468,65 +483,159 @@ function renderError(doc, job, e) {
 }
 
 /* ---------- read aloud ---------- */
-function speak(text) {
-  if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text.replace(/₹/g, 'rupees ').replace(/\bCL-/g, 'C L '));
-  u.lang = 'en-IN';
-  u.onend = u.onerror = () => { $('stopRead').disabled = true; };
-  $('stopRead').disabled = false; speechSynthesis.speak(u);
+const TTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const CHUNK_MAX = 180;
+let speaking = false, speakToken = 0, speakStart = 0, watchdog = null, keepAlive = null, ttsVoice = null;
+const needsKeepAlive = /Chrome|Chromium|Edg/.test(navigator.userAgent);
+
+function pickVoice() {
+  if (!TTS) return;
+  const vs = speechSynthesis.getVoices() || [];
+  const by = re => vs.find(v => re.test(v.lang.replace('_', '-')));
+  ttsVoice = by(/^en-IN/i) || by(/^en-GB/i) || by(/^en-US/i) || by(/^en/i) || null;
 }
-function stopReading() { if ('speechSynthesis' in window) speechSynthesis.cancel(); $('stopRead').disabled = true; }
+function cleanForSpeech(t) {
+  return String(t).replace(/₹/g, 'rupees ').replace(/\bRs\.?\s*/g, 'rupees ').replace(/\bCL-/g, 'C L ');
+}
+function splitLong(s) {
+  const out = []; let cur = '';
+  const push = w => { if (cur && (cur + w).length > CHUNK_MAX) { out.push(cur.trim()); cur = ''; } cur += w; };
+  for (const part of s.match(/[^,]+,?\s*/g) || [s]) {
+    if (part.length > CHUNK_MAX) { for (const w of part.match(/\S+\s*/g) || []) push(w); } else push(part);
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+function chunkText(text) {
+  const sentences = text.replace(/[ \t]+/g, ' ').match(/[^\n]*?[.!?]+(?=\s|$)|[^\n]+/g) || [];
+  const pieces = [];
+  for (let s of sentences) { s = s.trim(); if (!s) continue; if (s.length <= CHUNK_MAX) pieces.push(s); else pieces.push(...splitLong(s)); }
+  const out = []; let cur = '';
+  for (const p of pieces) { if (cur && (cur + ' ' + p).length > CHUNK_MAX) { out.push(cur); cur = p; } else cur = cur ? cur + ' ' + p : p; }
+  if (cur) out.push(cur);
+  return out;
+}
+function setSpeaking(on) {
+  speaking = on; $('stopRead').disabled = !on;
+  clearInterval(watchdog); clearInterval(keepAlive); watchdog = keepAlive = null;
+  if (!on) return;
+  watchdog = setInterval(() => {            // Chrome sometimes never fires onend
+    if (Date.now() - speakStart > 1500 && !speechSynthesis.speaking && !speechSynthesis.pending) setSpeaking(false);
+  }, 500);
+  if (needsKeepAlive) keepAlive = setInterval(() => {   // Chrome silently stops long speech after ~15 s
+    if (speechSynthesis.speaking && !speechSynthesis.paused) { speechSynthesis.pause(); speechSynthesis.resume(); }
+  }, 10000);
+}
+function speak(text) {
+  if (!TTS || !text) return;
+  speakToken++; const my = speakToken;
+  speechSynthesis.cancel();
+  const chunks = chunkText(cleanForSpeech(text)); if (!chunks.length) { setSpeaking(false); return; }
+  speakStart = Date.now(); setSpeaking(true);
+  chunks.forEach((c, i) => {
+    const u = new SpeechSynthesisUtterance(c);
+    u.lang = ttsVoice ? ttsVoice.lang : 'en-IN'; if (ttsVoice) u.voice = ttsVoice;
+    if (i === chunks.length - 1) u.onend = u.onerror = () => { if (my === speakToken) setSpeaking(false); };
+    speechSynthesis.speak(u);
+  });
+}
+function stopReading() {
+  speakToken++;
+  if (TTS) { try { speechSynthesis.cancel(); } catch {} }
+  setSpeaking(false);
+}
 $('stopRead').onclick = stopReading;
+(function initReadAloud() {
+  if (!TTS) { $('readAloudWrap').hidden = true; $('stopRead').hidden = true; return; }
+  const t = $('readAloudToggle');
+  try { t.checked = localStorage.getItem('ragnarok.readAloud') === '1'; } catch {}
+  t.addEventListener('change', () => {
+    try { localStorage.setItem('ragnarok.readAloud', t.checked ? '1' : '0'); } catch {}
+    if (!t.checked) stopReading();
+  });
+  pickVoice();
+  if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', pickVoice);
+  else speechSynthesis.onvoiceschanged = pickVoice;
+})();
 
 /* ---------- voice: record WAV in the browser, send it to POST /voice ---------- */
 const MAX_SECONDS = 60, TARGET_RATE = 16000;
-let rec = null;
+const CALIB_MS = 300, SILENCE_MS = 1200, NO_SPEECH_MS = 6000, MIN_RMS = 0.01, FLOOR_MULT = 3;
+let rec = null, starting = false;
 
 $('micBtn').onclick = () => { if (rec) finishRecording(); else startRecording(); };
 
 async function startRecording() {
-  if (busy) return;
-  stopReading();
+  if (busy || rec || starting) return;
+  starting = true; stopReading();
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, echoCancellation: true, noiseSuppression: true}}); }
-  catch { heard(false, 'Microphone access was blocked. Allow it in the browser, or type your question.'); return; }
+  catch { starting = false; heard(false, 'Microphone access was blocked. Allow it in the browser, or type your question.'); return; }
+  starting = false;
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
   const source = ctx.createMediaStreamSource(stream);
   const node = ctx.createScriptProcessor(4096, 1, 1);
-  const chunks = [];
-  node.onaudioprocess = ev => chunks.push(new Float32Array(ev.inputBuffer.getChannelData(0)));
-  source.connect(node); node.connect(ctx.destination);
   const started = Date.now();
-  rec = {stream, ctx, node, source, chunks, timer: setInterval(tick, 250)};
+  const r = rec = {stream, ctx, node, source, chunks: [], floorSum: 0, floorN: 0, floor: 0, calibrated: false,
+                   speech: false, lastVoice: 0, timer: setInterval(tick, 250)};
+  function vad(rms) {
+    const now = Date.now(), el = now - started;
+    if (!r.calibrated) {
+      if (rms !== null) { r.floorSum += rms; r.floorN++; }
+      if (el >= CALIB_MS) { r.calibrated = true; r.floor = Math.min(0.03, r.floorN ? r.floorSum / r.floorN : 0); }
+      else return;
+    }
+    if (rms !== null && rms > Math.max(r.floor * FLOOR_MULT, MIN_RMS)) { r.speech = true; r.lastVoice = now; }
+    if (r.speech && now - r.lastVoice >= SILENCE_MS) finishRecording();
+    else if (!r.speech && el >= NO_SPEECH_MS) cancelRecording("I didn't hear anything. Try again, or type your question.");
+  }
+  node.onaudioprocess = ev => {
+    if (rec !== r) return;
+    const d = ev.inputBuffer.getChannelData(0); r.chunks.push(new Float32Array(d));
+    let sum = 0; for (let i = 0; i < d.length; i++) sum += d[i] * d[i];
+    const rms = Math.sqrt(sum / d.length);
+    $('levelFill').style.width = Math.min(100, Math.round(rms / 0.1 * 100)) + '%';
+    vad(rms);
+  };
+  source.connect(node); node.connect(ctx.destination);
   function tick() {
+    if (rec !== r) return;
     const s = (Date.now() - started) / 1000;
-    heard(true, `Listening · ${fmtTime(s)} of ${fmtTime(MAX_SECONDS)} · press Stop listening when you finish.`);
-    if (s >= MAX_SECONDS) finishRecording();
+    heard(true, `Listening… I'll stop when you pause. · ${fmtTime(s)} of ${fmtTime(MAX_SECONDS)}`);
+    if (s >= MAX_SECONDS) { finishRecording(); return; }
+    vad(null);
   }
   const b = $('micBtn'); b.classList.replace('btn-ghost', 'btn-live'); b.setAttribute('aria-pressed', 'true');
   b.querySelector('span').textContent = '■ Stop listening'; b.querySelector('svg').style.display = 'none';
   $('askBtn').disabled = true; tick();
 }
 function teardown() {
-  clearInterval(rec.timer); rec.node.disconnect(); rec.source.disconnect();
-  rec.stream.getTracks().forEach(t => t.stop());
-  const rate = rec.ctx.sampleRate; rec.ctx.close();
+  const r = rec; if (!r) return null;
+  rec = null;                                   // makes every later finish/cancel call a no-op
+  clearInterval(r.timer); r.node.onaudioprocess = null;
+  try { r.node.disconnect(); r.source.disconnect(); } catch {}
+  r.stream.getTracks().forEach(t => t.stop());
+  const rate = r.ctx.sampleRate; try { r.ctx.close(); } catch {}
   const b = $('micBtn'); b.classList.replace('btn-live', 'btn-ghost'); b.setAttribute('aria-pressed', 'false');
   b.querySelector('span').textContent = 'Speak'; b.querySelector('svg').style.display = '';
-  const chunks = rec.chunks; rec = null; $('askBtn').disabled = busy;
-  return {chunks, rate};
+  $('askBtn').disabled = busy; $('micBtn').disabled = busy || !voiceOn; $('levelFill').style.width = '0';
+  return {chunks: r.chunks, rate};
 }
-function cancelRecording() { teardown(); $('heard').hidden = true; }
+function cancelRecording(msg) {
+  if (!teardown()) return;
+  if (msg) heard(false, msg); else $('heard').hidden = true;
+}
 function finishRecording() {
-  const {chunks, rate} = teardown();
+  const t = teardown(); if (!t) return;
+  const {chunks, rate} = t;
   const len = chunks.reduce((n, c) => n + c.length, 0);
   if (len < rate * 0.4) { heard(false, 'That was too short to hear. Hold on a moment longer, or type your question.'); return; }
   $('heard').hidden = true;
   run({via: 'voice', question: '', blob: encodeWav(chunks, len, rate)});
 }
 function heard(live, text) {
-  $('heard').hidden = false; $('heard').querySelector('.dot').hidden = !live; $('heardText').textContent = text;
+  $('heard').hidden = false; $('heard').querySelector('.dot').hidden = !live; $('level').hidden = !live; $('heardText').textContent = text;
 }
 const fmtTime = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
