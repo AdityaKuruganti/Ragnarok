@@ -28,3 +28,8 @@ app/.env
 .cache/lc_cache.sqlite
 .omc
 .claude
+
+# Cloud Run env files hold keys: never commit
+ragnarok-env.yaml
+*env*.yaml
+*.env.yaml

@@ -1,4 +1,4 @@
-"""Retrieval harness: recall@5 and MRR over eval/retrieval_gold.jsonl, overall and by doc type.
+"""Retrieval harness: recall@1, recall@5 and MRR over eval/retrieval_gold.jsonl, overall, by doc type and by kind of source.
 
 Run:  .venv/Scripts/python eval/recall.py [--k 5] [--fixture] [--gold PATH] [--misses]
 Uses ingest.build.load_corpus() when available, otherwise the fixture corpus from app/retrieval/fixture.py.
@@ -44,17 +44,52 @@ def evaluate(gold, k=5, search=None, use_version=True):
     return rows
 
 
-def summarize(rows, k, doc_type_of):
+_VISION_MARK = "read by vision"
+_SCAN_METHODS = {"vision", "ocr", "tesseract"}
+
+
+def source_kinds(chunks):
+    """file -> text_pdf | scan | image | audio | spreadsheet | word | markdown | other.
+    Uses the file extension plus card["read_method"] (and the 'read by vision' marker for
+    PDFs whose embedded image page is read by vision inside an otherwise text PDF)."""
+    info = {}
+    for c in chunks:
+        d = info.setdefault(c["file"], {"methods": set(), "marker": False})
+        d["methods"].add(c["card"].get("read_method"))
+        d["marker"] |= _VISION_MARK in c["text"]
+    kinds = {}
+    for f, d in info.items():
+        ext = f.rsplit(".", 1)[-1].lower()
+        if ext in ("wav", "mp3", "m4a", "ogg", "flac") or "whisper" in d["methods"]:
+            k = "audio"
+        elif ext in ("png", "jpg", "jpeg", "gif", "webp", "tif", "tiff", "bmp"):
+            k = "image"
+        elif ext == "pdf":
+            k = "image" if d["marker"] else "scan" if d["methods"] & _SCAN_METHODS else "text_pdf"
+        elif ext in ("xlsx", "xls", "csv"):
+            k = "spreadsheet"
+        elif ext in ("docx", "doc"):
+            k = "word"
+        elif ext == "md":
+            k = "markdown"
+        else:
+            k = "other"
+        kinds[f] = k
+    return kinds
+
+
+def summarize(rows, k, group_of, label="doc_type"):
     groups = defaultdict(list)
     for r in rows:
         groups["ALL"].append(r)
-        groups[doc_type_of(r["g"])].append(r)
-    lines = [f"{'doc_type':<14}{'n':>4}{'recall@'+str(k):>11}{'MRR':>8}", "-" * 37]
+        groups[group_of(r["g"])].append(r)
+    lines = [f"{label:<14}{'n':>4}{'recall@1':>10}{'recall@'+str(k):>10}{'MRR':>8}", "-" * 46]
     for name in ["ALL"] + sorted(x for x in groups if x != "ALL"):
         rs = groups[name]
+        r1 = sum(1 for r in rs if r["rank"] == 1) / len(rs)
         rec = sum(1 for r in rs if r["rank"]) / len(rs)
         mrr = sum(1 / r["rank"] for r in rs if r["rank"]) / len(rs)
-        lines.append(f"{name:<14}{len(rs):>4}{rec:>11.2f}{mrr:>8.3f}")
+        lines.append(f"{name:<14}{len(rs):>4}{r1:>10.2f}{rec:>10.2f}{mrr:>8.3f}")
     return "\n".join(lines)
 
 
@@ -86,8 +121,12 @@ def main():
     print(f"Retrieval eval: backend={index.backend()} rerank={os.environ.get('RERANK') == '1'} "
           f"chunks={len(chunks)} questions={len(gold)} (index ready in {build_s:.1f}s)\n")
     print(summarize(rows, a.k, lambda g: types.get(g["expect_file"], "other")))
+    kinds = source_kinds(chunks)
+    print("\nBy kind of source (file type + read_method):")
+    print(summarize(rows, a.k, lambda g: kinds.get(g["expect_file"], "other"), label="source_kind"))
     n = sum(1 for g in gold if g.get("version"))
     print(f"\nWithout the wording-version filter ({n} questions carry one): "
+          f"recall@1={sum(1 for r in raw if r['rank'] == 1) / len(raw):.2f} "
           f"recall@{a.k}={sum(1 for r in raw if r['rank']) / len(raw):.2f} "
           f"MRR={sum(1 / r['rank'] for r in raw if r['rank']) / len(raw):.3f}")
     if a.misses:

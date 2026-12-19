@@ -10,6 +10,7 @@ import asyncio
 import io
 import logging
 import os
+import re
 import sys
 import tempfile
 import time
@@ -203,7 +204,9 @@ async def voice(audio: UploadFile = File(...), user_id: str = Form(""), role: st
         return {"transcript": "", "answer": "I couldn't transcribe that audio (no speech-to-text service is configured or it was unclear). "
                                            "Please type your question.", **empty}
     provider = getattr(transcript, "provider", None)
-    text = " ".join(line.split("] ", 1)[-1] for line in transcript.splitlines())
+    # Drop timestamps and speaker labels ("[00:01] Speaker 1: ..."); ids are normalised in pipeline.answer.
+    text = " ".join(re.sub(r"^\s*(?:speaker\s*\d+|user|customer)\s*:\s*", "", line.split("] ", 1)[-1], flags=re.I)
+                    for line in transcript.splitlines()).strip()
     remaining = deadline - time.monotonic()
     try:
         if remaining <= 0:

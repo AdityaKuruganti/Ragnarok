@@ -1241,6 +1241,25 @@ class _Deadline(BaseModel):
     basis: str = ""
 
 
+_YES_NO_Q = re.compile(r"\s*(is|are|does|do|did|can|could|will|would|should|has|have|was|were)\b", re.I)
+
+
+def _yes_no_of(st, question, answer):
+    """The model answered a yes/no question in prose but left value empty: read yes/no off its own answer.
+    Leading word first (free); otherwise one tiny model call, only if the budget allows. None if unclear."""
+    m = re.match(r"\s*(yes|no)\b", answer, re.I)
+    if m:
+        return m.group(1).lower()
+    if st.left() < 8:
+        return None
+    chain = lc_models.text_chain("Read the ANSWER and say whether it answers the QUESTION with yes or no. Reply with one word: "
+                                 "yes, no or unclear.", "QUESTION: {q}\nANSWER: {a}")
+    out = lc_models.run(chain, {"q": question, "a": answer}, min(8, st.left() - 5))
+    st.calls += 1
+    w = re.match(r"\s*(yes|no)\b", str(out or ""), re.I)
+    return w.group(1).lower() if w else None
+
+
 def _blocks(ids):
     return "\n\n".join(f"[[DATA id={i} file={h['file']} locator={h['locator']} type={h['card'].get('doc_type')} "
                        f"status={h['card'].get('status')}]]\n{safety.scrub(h['text'])[:1800]}\n[[END {i}]]" for i, h in ids.items())
@@ -1314,6 +1333,8 @@ def n_write(state):
                 if isinstance(val, str) and re.fullmatch(r"-?[\d,]+(\.\d+)?", val.strip()):
                     val = float(val.replace(",", ""))
                     val = int(val) if val == int(val) else val
+                if val in (None, "") and _YES_NO_Q.match(st.q):
+                    val = _yes_no_of(st, st.q, str(j["answer"]))
                 srcs = [] if val == "not_found" else [f"{h['file']}, {h['locator']}" for h in used]
                 res = R(st, str(j["answer"]), val, srcs)
     if res is None:  # no model, no time, or an unusable reply: the best chunks, verbatim
