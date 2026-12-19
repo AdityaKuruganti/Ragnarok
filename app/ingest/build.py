@@ -33,6 +33,8 @@ def list_files(docs_dir):
 
 def _signature(files, docs_dir):
     h = hashlib.sha256(CODE_VERSION.encode())
+    # A new PDF password can make a locked file readable, so it must invalidate the cached corpus.
+    h.update(hashlib.sha256(os.environ.get("PDF_PASSWORDS", "").encode()).digest())
     for p in files:
         h.update(os.path.relpath(p, docs_dir).replace("\\", "/").encode())
         h.update(extract.sha256_file(p).encode())

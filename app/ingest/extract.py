@@ -500,7 +500,10 @@ def extract_file(path, sha=None):
         res = reader(path, sha)
     except Exception as e:
         res = _result(flags=[f"read error: {type(e).__name__}: {e}"[:160]])
-    if res["readable"]:
+    # A file opened with a configured password is never cached: .cache/extract is committed and shipped,
+    # and removing the password must lock the file again.
+    opened_with_password = any("opened with a configured password" in f for f in res.get("flags") or [])
+    if res["readable"] and not opened_with_password:
         os.makedirs(EXTRACT_DIR, exist_ok=True)
         with open(cache, "w", encoding="utf-8") as f:
             json.dump(res, f, ensure_ascii=False, indent=1, sort_keys=True)

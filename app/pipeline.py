@@ -106,6 +106,57 @@ ISO_RE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 AMOUNT_RE = re.compile(r"(?:₹|rs\.?|inr)\s*([\d,]+(?:\.\d+)?)", re.I)
 BANNED = "MC-2026/09"
 
+# Spoken or loosely typed ids, as speech-to-text writes them: "C L 26 0001231", "CL260001231", "cl-26-1231", "LS PC 26 015836", "G 114"
+_SEP = r"[\s\-–./:]*"
+SPOKEN_CLAIM_RE = re.compile(r"\bC\.?\s*L\.?" + _SEP + r"(\d(?:" + _SEP + r"\d){5,8})(?!\d)", re.I)
+SPOKEN_POLICY_RE = re.compile(r"\bL\.?\s*S\.?" + _SEP + r"P\.?\s*C\.?" + _SEP + r"(\d(?:" + _SEP + r"\d){7})(?!\d)", re.I)
+SPOKEN_GARAGE_RE = re.compile(r"\bG[\s\-–.]+(\d{3})\b", re.I)
+
+
+def normalize_ids(text):
+    """Rewrite claim, policy and garage ids into their canonical form (CL-26-0001231, LS-PC-26-015836, G-114)."""
+    if not text:
+        return text
+
+    def claim(m):
+        d = re.sub(r"\D", "", m.group(1))
+        return f"CL-{d[:2]}-{d[2:].zfill(7)}"
+
+    def policy(m):
+        d = re.sub(r"\D", "", m.group(1))
+        return f"LS-PC-{d[:2]}-{d[2:]}"
+
+    text = SPOKEN_CLAIM_RE.sub(claim, text)
+    text = SPOKEN_POLICY_RE.sub(policy, text)
+    return SPOKEN_GARAGE_RE.sub(lambda m: f"G-{m.group(1)}", text)
+
+
+_FILLER = {"claim", "number", "no", "num", "id", "is", "it", "its", "it's", "my", "the", "this", "that", "one", "please", "pls", "sorry",
+           "yes", "ok", "okay", "sure", "of", "for", "mera", "meri", "ka", "ki", "hai", "wala", "haan", "ji", "number:", "about"}
+
+
+def bare_reply(q):
+    """True when the message is only a claim number (plus filler words), i.e. an answer to "Which claim do you mean?"."""
+    rest = CLAIM_RE.sub(" ", q)
+    rest = re.sub(r"\d+", " ", rest)
+    words = [w for w in re.split(r"[\s,.;:!?()\"']+", rest.lower()) if w]
+    return all(w in _FILLER for w in words)
+
+
+def resolve_partial_claim(q, user):
+    """After "Which claim do you mean?": map a bare number ("1231", "0001231") to one claim. The asker's own claims first,
+    then (any role) an exact 7-digit match in the database. Returns None unless exactly one claim fits."""
+    nums = re.findall(r"(?<![\d-])(\d{4,7})(?![\d-])", q)
+    if len(nums) != 1:
+        return None
+    n = nums[0]
+    if user.get("role") == "customer":
+        own = [c["claim_no"] for c in db.claims_of_customer(user.get("id", "")) if c["claim_no"].split("-")[-1].endswith(n)]
+        if len(own) == 1:
+            return own[0]
+    rows = db.many("SELECT claim_no FROM claims WHERE claim_no LIKE ?", f"CL-__-{n.zfill(7)}")
+    return rows[0]["claim_no"] if len(rows) == 1 else None
+
 TIME_BUDGET = 45.0  # seconds for the whole graph (the kit allows 60)
 OPTIONAL_HOP_MIN_LEFT = 22.0
 
@@ -299,6 +350,9 @@ def understand(st):
     u.mem = st.mem or {}
     u.claim = u.claims[0] if u.claims else None
     u.from_memory = False
+    if not u.claim and u.mem.get("awaiting_claim") and bare_reply(st.raw):  # the raw words: a condensed rewrite is never bare
+        u.claim = resolve_partial_claim(st.raw, st.user)
+        u.claims = [u.claim] if u.claim else []
     if not u.claim and not u.policies and u.mem.get("claim") and not re.search(r"\bhow (soon|many days|long)\b", ql):
         u.claim, u.from_memory = u.mem["claim"], True
     u.policy = u.policies[0] if u.policies else (u.mem.get("policy") if not u.claim else None)
@@ -370,7 +424,7 @@ def route_rules(st, u):
         return "doc"
     if has_claim and R_TIMELY.search(q) and re.search(r"intimat|report|late|time", ql):
         return "timeliness"
-    if R_APPROVER.search(q) and (has_claim or u.mem.get("claim")):
+    if R_APPROVER.search(q) and (has_claim or u.mem.get("claim") or re.search(r"\b(this|that|my) claim\b", ql)):
         return "approver"
     if R_PAID.search(q) and has_claim:
         return "paid"
@@ -1029,7 +1083,11 @@ def classify_intent(st):
 @safe("route")
 def n_route(state):
     st, u = _units(state)
-    intent = route_rules(st, u)
+    pending = st.mem.get("intent") if st.mem.get("awaiting_claim") else None
+    if pending in NEEDS_CLAIM and u.claims and bare_reply(st.raw):
+        intent = pending  # the reply to "Which claim do you mean?" answers the question asked before it
+    else:
+        intent = route_rules(st, u)
     if intent is None:
         intent = classify_intent(st) if (u.claim and lc_models.available()) else "doc"
     log.warning("route=%s claim=%s policy=%s garage=%s", intent, u.claim, u.policy, u.garage)
@@ -1289,6 +1347,7 @@ def _remember(state, st, u):
     if u.garages:
         mem["garage"] = u.garages[0]
     mem["intent"] = state.get("intent")
+    mem["awaiting_claim"] = "access:which_claim" in (state.get("trace") or [])
     return mem
 
 
@@ -1412,6 +1471,7 @@ def answer(question, user, conversation_id=None):
     res = None
     try:
         ensure_ready()
+        question = normalize_ids(question)
         init = _initial(question, user, conversation_id)
         fut = _RUN_POOL.submit(GRAPH.invoke, init, {"configurable": {"thread_id": tid}})
         out = fut.result(timeout=TIME_BUDGET + 10)
