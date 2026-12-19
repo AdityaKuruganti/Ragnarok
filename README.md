@@ -6,7 +6,7 @@ A claims-desk assistant for LaneSure's customers, claims executives and claims m
 
 | | |
 |---|---|
-| Live assistant | `https://YOUR-CLOUD-RUN-URL/ask`; try it at `https://YOUR-CLOUD-RUN-URL/` (chat UI) or `/docs` |
+| Live assistant | `https://fde-academy-hackathon-ragnarok-394400396366.asia-south1.run.app/ask`; try it at `https://fde-academy-hackathon-ragnarok-394400396366.asia-south1.run.app` (chat UI) |
 | Video walkthrough | [link to add, 8 to 10 minutes] |
 | Team | Aditya Kuruganti ([@AdityaKuruganti](https://github.com/AdityaKuruganti)) · ruthvik129 ([@ruthvik129](https://github.com/ruthvik129)), see [TEAM.md](TEAM.md) |
 
