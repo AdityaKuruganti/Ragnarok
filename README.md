@@ -99,11 +99,12 @@ Keep `ragnarok-env.yaml` (your keys) outside the repo. It is git-ignored.
 
 | Test | Result |
 |---|---|
-| RAGnarök scenarios, from [SCORECARD.md](SCORECARD.md) | **107 of 110** checked (L1 7/7, L2 28/28, L3 48/51, L4 24/24), plus voice (D9) in the video |
+| RAGnarök scenarios on the live URL, from [SCORECARD.md](SCORECARD.md) | **107 of 110** checked (L1 7/7, L2 28/28, L3 48/51, L4 24/24), plus voice (D9) in the video |
+| RAGnarök scenarios locally, with `PDF_PASSWORDS` set | **110 of 110** checked (L1 7/7, L2 28/28, L3 51/51, L4 24/24) |
 | Retrieval, our 55-question set in `eval/` | recall@5 **0.89**, recall@1 **0.55**, MRR 0.684 ([eval/RESULTS.md](eval/RESULTS.md)) |
 | Unit and pipeline tests in `tests/` | **98 passed** (`python -m pytest tests -q`) |
 
-The one miss is E7a, the password-protected SIU file: the password isn't in the kit, so the assistant reports the file as restricted rather than guessing. Setting `PDF_PASSWORDS` would open it.
+Both scenario runs are from 19 December 2026. The one difference is E7a, the password-protected SIU file. Its password is in the data room itself, in the IT service desk export (ticket IT-26-8831). When it is set in `PDF_PASSWORDS`, ingestion opens the file and every chunk from it stays manager-only. The manager then gets the SIU recommendation, the executive is still declined, and E7 passes. The password is never committed, and a file opened with it is never written to `.cache/extract`. Without it, the assistant reports the file as restricted rather than guessing.
 
 The details are in [EVALUATION.md](EVALUATION.md), the product brief in [PRD.md](PRD.md) and the key decisions in [DECISIONS.md](DECISIONS.md). Screenshots of the build are listed in [screenshots/](screenshots/README.md).
 
